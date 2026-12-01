@@ -47,7 +47,7 @@ class Problem(_message.Message):
         RATING_VALUE: Problem.Extra.Field
         def __init__(self) -> None: ...
     class Patch(_message.Message):
-        __slots__ = ("number", "visible", "origin", "topics", "difficulty", "unset_topics", "type", "difficulty_rating")
+        __slots__ = ("number", "visible", "origin", "topics", "difficulty", "unset_topics", "type", "difficulty_rating", "difficulty_rating_estimated")
         NUMBER_FIELD_NUMBER: _ClassVar[int]
         VISIBLE_FIELD_NUMBER: _ClassVar[int]
         ORIGIN_FIELD_NUMBER: _ClassVar[int]
@@ -56,6 +56,7 @@ class Problem(_message.Message):
         UNSET_TOPICS_FIELD_NUMBER: _ClassVar[int]
         TYPE_FIELD_NUMBER: _ClassVar[int]
         DIFFICULTY_RATING_FIELD_NUMBER: _ClassVar[int]
+        DIFFICULTY_RATING_ESTIMATED_FIELD_NUMBER: _ClassVar[int]
         number: int
         visible: bool
         origin: str
@@ -64,7 +65,8 @@ class Problem(_message.Message):
         unset_topics: bool
         type: Problem.Type
         difficulty_rating: int
-        def __init__(self, number: _Optional[int] = ..., visible: _Optional[bool] = ..., origin: _Optional[str] = ..., topics: _Optional[_Iterable[str]] = ..., difficulty: _Optional[int] = ..., unset_topics: _Optional[bool] = ..., type: _Optional[_Union[Problem.Type, str]] = ..., difficulty_rating: _Optional[int] = ...) -> None: ...
+        difficulty_rating_estimated: bool
+        def __init__(self, number: _Optional[int] = ..., visible: _Optional[bool] = ..., origin: _Optional[str] = ..., topics: _Optional[_Iterable[str]] = ..., difficulty: _Optional[int] = ..., unset_topics: _Optional[bool] = ..., type: _Optional[_Union[Problem.Type, str]] = ..., difficulty_rating: _Optional[int] = ..., difficulty_rating_estimated: _Optional[bool] = ...) -> None: ...
     class Constraints(_message.Message):
         __slots__ = ("time_limit_min", "time_limit_max", "cpu_limit_min", "cpu_limit_max", "memory_limit_min", "memory_limit_max")
         TIME_LIMIT_MIN_FIELD_NUMBER: _ClassVar[int]
