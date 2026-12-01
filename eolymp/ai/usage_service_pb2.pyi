@@ -71,3 +71,19 @@ class AggregateUsageOutput(_message.Message):
     BUCKETS_FIELD_NUMBER: _ClassVar[int]
     buckets: _containers.RepeatedCompositeFieldContainer[AggregateUsageOutput.Bucket]
     def __init__(self, buckets: _Optional[_Iterable[_Union[AggregateUsageOutput.Bucket, _Mapping]]] = ...) -> None: ...
+
+class DescribeTokenUsageInput(_message.Message):
+    __slots__ = ("period_start", "period_end")
+    PERIOD_START_FIELD_NUMBER: _ClassVar[int]
+    PERIOD_END_FIELD_NUMBER: _ClassVar[int]
+    period_start: _timestamp_pb2.Timestamp
+    period_end: _timestamp_pb2.Timestamp
+    def __init__(self, period_start: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., period_end: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class DescribeTokenUsageOutput(_message.Message):
+    __slots__ = ("billed_tokens", "completions")
+    BILLED_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    COMPLETIONS_FIELD_NUMBER: _ClassVar[int]
+    billed_tokens: int
+    completions: int
+    def __init__(self, billed_tokens: _Optional[int] = ..., completions: _Optional[int] = ...) -> None: ...

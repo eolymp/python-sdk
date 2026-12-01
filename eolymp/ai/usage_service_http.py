@@ -25,3 +25,14 @@ class UsageServiceClient:
             **kwargs,
         )
 
+    def DescribeTokenUsage(self, request, **kwargs):
+        path = "/usage/tokens"
+
+        return self.transport.request(
+            method="GET",
+            url=self.url+path,
+            request_data=request,
+            response_symbol=_sym_db.GetSymbol("eolymp.ai.DescribeTokenUsageOutput"),
+            **kwargs,
+        )
+
