@@ -33,20 +33,24 @@ class AggregateUsageInput(_message.Message):
         USER_ID: _ClassVar[AggregateUsageInput.Dimension]
         RULE_ID: _ClassVar[AggregateUsageInput.Dimension]
         CREATED_AT: _ClassVar[AggregateUsageInput.Dimension]
+        FEATURE: _ClassVar[AggregateUsageInput.Dimension]
     UNKNOWN_DIMENSION: AggregateUsageInput.Dimension
     AGENT: AggregateUsageInput.Dimension
     USER_ID: AggregateUsageInput.Dimension
     RULE_ID: AggregateUsageInput.Dimension
     CREATED_AT: AggregateUsageInput.Dimension
+    FEATURE: AggregateUsageInput.Dimension
     class Filter(_message.Message):
-        __slots__ = ("agent", "user_id", "rule_id")
+        __slots__ = ("agent", "user_id", "rule_id", "feature")
         AGENT_FIELD_NUMBER: _ClassVar[int]
         USER_ID_FIELD_NUMBER: _ClassVar[int]
         RULE_ID_FIELD_NUMBER: _ClassVar[int]
+        FEATURE_FIELD_NUMBER: _ClassVar[int]
         agent: _containers.RepeatedCompositeFieldContainer[_expression_pb2.ExpressionEnum]
         user_id: _containers.RepeatedCompositeFieldContainer[_expression_pb2.ExpressionID]
         rule_id: _containers.RepeatedCompositeFieldContainer[_expression_pb2.ExpressionID]
-        def __init__(self, agent: _Optional[_Iterable[_Union[_expression_pb2.ExpressionEnum, _Mapping]]] = ..., user_id: _Optional[_Iterable[_Union[_expression_pb2.ExpressionID, _Mapping]]] = ..., rule_id: _Optional[_Iterable[_Union[_expression_pb2.ExpressionID, _Mapping]]] = ...) -> None: ...
+        feature: _containers.RepeatedCompositeFieldContainer[_expression_pb2.ExpressionEnum]
+        def __init__(self, agent: _Optional[_Iterable[_Union[_expression_pb2.ExpressionEnum, _Mapping]]] = ..., user_id: _Optional[_Iterable[_Union[_expression_pb2.ExpressionID, _Mapping]]] = ..., rule_id: _Optional[_Iterable[_Union[_expression_pb2.ExpressionID, _Mapping]]] = ..., feature: _Optional[_Iterable[_Union[_expression_pb2.ExpressionEnum, _Mapping]]] = ...) -> None: ...
     METRIC_FIELD_NUMBER: _ClassVar[int]
     GROUP_BY_FIELD_NUMBER: _ClassVar[int]
     RANGE_START_FIELD_NUMBER: _ClassVar[int]

@@ -31,7 +31,7 @@ from eolymp.wellknown import expression_pb2 as eolymp_dot_wellknown_dot_expressi
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1d\x65olymp/ai/usage_service.proto\x12\teolymp.ai\x1a\x1e\x65olymp/annotations/audit.proto\x1a\x1d\x65olymp/annotations/http.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1e\x65olymp/annotations/scope.proto\x1a!eolymp/wellknown/expression.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd9\x04\n\x13\x41ggregateUsageInput\x12\x35\n\x06metric\x18\x01 \x01(\x0e\x32%.eolymp.ai.AggregateUsageInput.Metric\x12:\n\x08group_by\x18\x02 \x03(\x0e\x32(.eolymp.ai.AggregateUsageInput.Dimension\x12/\n\x0brange_start\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12-\n\trange_end\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x36\n\x07\x66ilters\x18( \x01(\x0b\x32%.eolymp.ai.AggregateUsageInput.Filter\x1a\x9b\x01\n\x06\x46ilter\x12/\n\x05\x61gent\x18\x01 \x03(\x0b\x32 .eolymp.wellknown.ExpressionEnum\x12/\n\x07user_id\x18\x02 \x03(\x0b\x32\x1e.eolymp.wellknown.ExpressionID\x12/\n\x07rule_id\x18\x03 \x03(\x0b\x32\x1e.eolymp.wellknown.ExpressionID\"@\n\x06Metric\x12\x12\n\x0eUNKNOWN_METRIC\x10\x00\x12\x11\n\rBILLED_TOKENS\x10\x01\x12\x0f\n\x0b\x43OMPLETIONS\x10\x02\"W\n\tDimension\x12\x15\n\x11UNKNOWN_DIMENSION\x10\x00\x12\t\n\x05\x41GENT\x10\x01\x12\x0b\n\x07USER_ID\x10\x02\x12\x0b\n\x07RULE_ID\x10\x03\x12\x0e\n\nCREATED_AT\x10\x04\"|\n\x14\x41ggregateUsageOutput\x12\x37\n\x07\x62uckets\x18\x01 \x03(\x0b\x32&.eolymp.ai.AggregateUsageOutput.Bucket\x1a+\n\x06\x42ucket\x12\x12\n\ndimensions\x18\x02 \x03(\t\x12\r\n\x05value\x18\n \x01(\x04\"{\n\x17\x44\x65scribeTokenUsageInput\x12\x30\n\x0cperiod_start\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12.\n\nperiod_end\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\"F\n\x18\x44\x65scribeTokenUsageOutput\x12\x15\n\rbilled_tokens\x18\x01 \x01(\x04\x12\x13\n\x0b\x63ompletions\x18\x02 \x01(\r2\xf7\x02\n\x0cUsageService\x12\xa0\x01\n\x0e\x41ggregateUsage\x12\x1e.eolymp.ai.AggregateUsageInput\x1a\x1f.eolymp.ai.AggregateUsageOutput\"M\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0@\xf8\xe2\n\x19\x82\xe3\n\x17\x8a\xe3\n\x13universe:space:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x15\x12\x13/ai/usage:aggregate\x12\xa6\x01\n\x12\x44\x65scribeTokenUsage\x12\".eolymp.ai.DescribeTokenUsageInput\x1a#.eolymp.ai.DescribeTokenUsageOutput\"G\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0@\xf8\xe2\n\x14\x82\xe3\n\x17\x8a\xe3\n\x13universe:space:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x0f\x12\r/usage/tokens\x1a\x1b\x82\xf0\xf0\xe4\x01\x15\x65olymp.universe.SpaceB\'Z%github.com/eolymp/go-sdk/eolymp/ai;aib\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1d\x65olymp/ai/usage_service.proto\x12\teolymp.ai\x1a\x1e\x65olymp/annotations/audit.proto\x1a\x1d\x65olymp/annotations/http.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1e\x65olymp/annotations/scope.proto\x1a!eolymp/wellknown/expression.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x99\x05\n\x13\x41ggregateUsageInput\x12\x35\n\x06metric\x18\x01 \x01(\x0e\x32%.eolymp.ai.AggregateUsageInput.Metric\x12:\n\x08group_by\x18\x02 \x03(\x0e\x32(.eolymp.ai.AggregateUsageInput.Dimension\x12/\n\x0brange_start\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12-\n\trange_end\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x36\n\x07\x66ilters\x18( \x01(\x0b\x32%.eolymp.ai.AggregateUsageInput.Filter\x1a\xce\x01\n\x06\x46ilter\x12/\n\x05\x61gent\x18\x01 \x03(\x0b\x32 .eolymp.wellknown.ExpressionEnum\x12/\n\x07user_id\x18\x02 \x03(\x0b\x32\x1e.eolymp.wellknown.ExpressionID\x12/\n\x07rule_id\x18\x03 \x03(\x0b\x32\x1e.eolymp.wellknown.ExpressionID\x12\x31\n\x07\x66\x65\x61ture\x18\x04 \x03(\x0b\x32 .eolymp.wellknown.ExpressionEnum\"@\n\x06Metric\x12\x12\n\x0eUNKNOWN_METRIC\x10\x00\x12\x11\n\rBILLED_TOKENS\x10\x01\x12\x0f\n\x0b\x43OMPLETIONS\x10\x02\"d\n\tDimension\x12\x15\n\x11UNKNOWN_DIMENSION\x10\x00\x12\t\n\x05\x41GENT\x10\x01\x12\x0b\n\x07USER_ID\x10\x02\x12\x0b\n\x07RULE_ID\x10\x03\x12\x0e\n\nCREATED_AT\x10\x04\x12\x0b\n\x07\x46\x45\x41TURE\x10\x05\"|\n\x14\x41ggregateUsageOutput\x12\x37\n\x07\x62uckets\x18\x01 \x03(\x0b\x32&.eolymp.ai.AggregateUsageOutput.Bucket\x1a+\n\x06\x42ucket\x12\x12\n\ndimensions\x18\x02 \x03(\t\x12\r\n\x05value\x18\n \x01(\x04\"{\n\x17\x44\x65scribeTokenUsageInput\x12\x30\n\x0cperiod_start\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12.\n\nperiod_end\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\"F\n\x18\x44\x65scribeTokenUsageOutput\x12\x15\n\rbilled_tokens\x18\x01 \x01(\x04\x12\x13\n\x0b\x63ompletions\x18\x02 \x01(\r2\xf7\x02\n\x0cUsageService\x12\xa0\x01\n\x0e\x41ggregateUsage\x12\x1e.eolymp.ai.AggregateUsageInput\x1a\x1f.eolymp.ai.AggregateUsageOutput\"M\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0@\xf8\xe2\n\x19\x82\xe3\n\x17\x8a\xe3\n\x13universe:space:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x15\x12\x13/ai/usage:aggregate\x12\xa6\x01\n\x12\x44\x65scribeTokenUsage\x12\".eolymp.ai.DescribeTokenUsageInput\x1a#.eolymp.ai.DescribeTokenUsageOutput\"G\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0@\xf8\xe2\n\x14\x82\xe3\n\x17\x8a\xe3\n\x13universe:space:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x0f\x12\r/usage/tokens\x1a\x1b\x82\xf0\xf0\xe4\x01\x15\x65olymp.universe.SpaceB\'Z%github.com/eolymp/go-sdk/eolymp/ai;aib\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -46,21 +46,21 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_USAGESERVICE'].methods_by_name['DescribeTokenUsage']._loaded_options = None
   _globals['_USAGESERVICE'].methods_by_name['DescribeTokenUsage']._serialized_options = b'\352\342\n\013\365\342\n\000\000\240@\370\342\n\024\202\343\n\027\212\343\n\023universe:space:read\242\343\n\004\250\343\n\001\202\323\344\223\002\017\022\r/usage/tokens'
   _globals['_AGGREGATEUSAGEINPUT']._serialized_start=280
-  _globals['_AGGREGATEUSAGEINPUT']._serialized_end=881
+  _globals['_AGGREGATEUSAGEINPUT']._serialized_end=945
   _globals['_AGGREGATEUSAGEINPUT_FILTER']._serialized_start=571
-  _globals['_AGGREGATEUSAGEINPUT_FILTER']._serialized_end=726
-  _globals['_AGGREGATEUSAGEINPUT_METRIC']._serialized_start=728
-  _globals['_AGGREGATEUSAGEINPUT_METRIC']._serialized_end=792
-  _globals['_AGGREGATEUSAGEINPUT_DIMENSION']._serialized_start=794
-  _globals['_AGGREGATEUSAGEINPUT_DIMENSION']._serialized_end=881
-  _globals['_AGGREGATEUSAGEOUTPUT']._serialized_start=883
-  _globals['_AGGREGATEUSAGEOUTPUT']._serialized_end=1007
-  _globals['_AGGREGATEUSAGEOUTPUT_BUCKET']._serialized_start=964
-  _globals['_AGGREGATEUSAGEOUTPUT_BUCKET']._serialized_end=1007
-  _globals['_DESCRIBETOKENUSAGEINPUT']._serialized_start=1009
-  _globals['_DESCRIBETOKENUSAGEINPUT']._serialized_end=1132
-  _globals['_DESCRIBETOKENUSAGEOUTPUT']._serialized_start=1134
-  _globals['_DESCRIBETOKENUSAGEOUTPUT']._serialized_end=1204
-  _globals['_USAGESERVICE']._serialized_start=1207
-  _globals['_USAGESERVICE']._serialized_end=1582
+  _globals['_AGGREGATEUSAGEINPUT_FILTER']._serialized_end=777
+  _globals['_AGGREGATEUSAGEINPUT_METRIC']._serialized_start=779
+  _globals['_AGGREGATEUSAGEINPUT_METRIC']._serialized_end=843
+  _globals['_AGGREGATEUSAGEINPUT_DIMENSION']._serialized_start=845
+  _globals['_AGGREGATEUSAGEINPUT_DIMENSION']._serialized_end=945
+  _globals['_AGGREGATEUSAGEOUTPUT']._serialized_start=947
+  _globals['_AGGREGATEUSAGEOUTPUT']._serialized_end=1071
+  _globals['_AGGREGATEUSAGEOUTPUT_BUCKET']._serialized_start=1028
+  _globals['_AGGREGATEUSAGEOUTPUT_BUCKET']._serialized_end=1071
+  _globals['_DESCRIBETOKENUSAGEINPUT']._serialized_start=1073
+  _globals['_DESCRIBETOKENUSAGEINPUT']._serialized_end=1196
+  _globals['_DESCRIBETOKENUSAGEOUTPUT']._serialized_start=1198
+  _globals['_DESCRIBETOKENUSAGEOUTPUT']._serialized_end=1268
+  _globals['_USAGESERVICE']._serialized_start=1271
+  _globals['_USAGESERVICE']._serialized_end=1646
 # @@protoc_insertion_point(module_scope)
