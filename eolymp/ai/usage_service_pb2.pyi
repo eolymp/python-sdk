@@ -32,10 +32,12 @@ class AggregateUsageInput(_message.Message):
         AGENT: _ClassVar[AggregateUsageInput.Dimension]
         USER_ID: _ClassVar[AggregateUsageInput.Dimension]
         RULE_ID: _ClassVar[AggregateUsageInput.Dimension]
+        CREATED_AT: _ClassVar[AggregateUsageInput.Dimension]
     UNKNOWN_DIMENSION: AggregateUsageInput.Dimension
     AGENT: AggregateUsageInput.Dimension
     USER_ID: AggregateUsageInput.Dimension
     RULE_ID: AggregateUsageInput.Dimension
+    CREATED_AT: AggregateUsageInput.Dimension
     class Filter(_message.Message):
         __slots__ = ("agent", "user_id", "rule_id")
         AGENT_FIELD_NUMBER: _ClassVar[int]
