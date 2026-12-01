@@ -38,6 +38,7 @@ class Rule(_message.Message):
         PROBLEM_ACTION: _ClassVar[Rule.Trigger]
         POST_CHANGED: _ClassVar[Rule.Trigger]
         FRAGMENT_CHANGED: _ClassVar[Rule.Trigger]
+        EDITORIAL_CHANGED: _ClassVar[Rule.Trigger]
     UNKNOWN_TRIGGER: Rule.Trigger
     SUBMISSION_COMPLETED: Rule.Trigger
     SCORE_CHANGED: Rule.Trigger
@@ -59,6 +60,7 @@ class Rule(_message.Message):
     PROBLEM_ACTION: Rule.Trigger
     POST_CHANGED: Rule.Trigger
     FRAGMENT_CHANGED: Rule.Trigger
+    EDITORIAL_CHANGED: Rule.Trigger
     class Schedule(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
         __slots__ = ()
         UNKNOWN_SCHEDULE: _ClassVar[Rule.Schedule]
