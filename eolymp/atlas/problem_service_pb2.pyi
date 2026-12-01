@@ -76,11 +76,13 @@ class ListProblemsInput(_message.Message):
         DEFAULT: _ClassVar[ListProblemsInput.Sortable]
         RECENT: _ClassVar[ListProblemsInput.Sortable]
         POPULAR: _ClassVar[ListProblemsInput.Sortable]
+        DIFFICULTY_RATING: _ClassVar[ListProblemsInput.Sortable]
     DEFAULT: ListProblemsInput.Sortable
     RECENT: ListProblemsInput.Sortable
     POPULAR: ListProblemsInput.Sortable
+    DIFFICULTY_RATING: ListProblemsInput.Sortable
     class Filter(_message.Message):
-        __slots__ = ("id", "topic_id", "is_visible", "is_private", "number", "difficulty", "status", "score", "is_bookmarked")
+        __slots__ = ("id", "topic_id", "is_visible", "is_private", "number", "difficulty", "status", "score", "is_bookmarked", "difficulty_rating")
         ID_FIELD_NUMBER: _ClassVar[int]
         TOPIC_ID_FIELD_NUMBER: _ClassVar[int]
         IS_VISIBLE_FIELD_NUMBER: _ClassVar[int]
@@ -90,6 +92,7 @@ class ListProblemsInput(_message.Message):
         STATUS_FIELD_NUMBER: _ClassVar[int]
         SCORE_FIELD_NUMBER: _ClassVar[int]
         IS_BOOKMARKED_FIELD_NUMBER: _ClassVar[int]
+        DIFFICULTY_RATING_FIELD_NUMBER: _ClassVar[int]
         id: _containers.RepeatedCompositeFieldContainer[_expression_pb2.ExpressionID]
         topic_id: _containers.RepeatedCompositeFieldContainer[_expression_pb2.ExpressionID]
         is_visible: _containers.RepeatedCompositeFieldContainer[_expression_pb2.ExpressionBool]
@@ -99,7 +102,8 @@ class ListProblemsInput(_message.Message):
         status: _containers.RepeatedCompositeFieldContainer[_expression_pb2.ExpressionEnum]
         score: _containers.RepeatedCompositeFieldContainer[_expression_pb2.ExpressionFloat]
         is_bookmarked: _containers.RepeatedCompositeFieldContainer[_expression_pb2.ExpressionBool]
-        def __init__(self, id: _Optional[_Iterable[_Union[_expression_pb2.ExpressionID, _Mapping]]] = ..., topic_id: _Optional[_Iterable[_Union[_expression_pb2.ExpressionID, _Mapping]]] = ..., is_visible: _Optional[_Iterable[_Union[_expression_pb2.ExpressionBool, _Mapping]]] = ..., is_private: _Optional[_Iterable[_Union[_expression_pb2.ExpressionBool, _Mapping]]] = ..., number: _Optional[_Iterable[_Union[_expression_pb2.ExpressionInt, _Mapping]]] = ..., difficulty: _Optional[_Iterable[_Union[_expression_pb2.ExpressionInt, _Mapping]]] = ..., status: _Optional[_Iterable[_Union[_expression_pb2.ExpressionEnum, _Mapping]]] = ..., score: _Optional[_Iterable[_Union[_expression_pb2.ExpressionFloat, _Mapping]]] = ..., is_bookmarked: _Optional[_Iterable[_Union[_expression_pb2.ExpressionBool, _Mapping]]] = ...) -> None: ...
+        difficulty_rating: _containers.RepeatedCompositeFieldContainer[_expression_pb2.ExpressionInt]
+        def __init__(self, id: _Optional[_Iterable[_Union[_expression_pb2.ExpressionID, _Mapping]]] = ..., topic_id: _Optional[_Iterable[_Union[_expression_pb2.ExpressionID, _Mapping]]] = ..., is_visible: _Optional[_Iterable[_Union[_expression_pb2.ExpressionBool, _Mapping]]] = ..., is_private: _Optional[_Iterable[_Union[_expression_pb2.ExpressionBool, _Mapping]]] = ..., number: _Optional[_Iterable[_Union[_expression_pb2.ExpressionInt, _Mapping]]] = ..., difficulty: _Optional[_Iterable[_Union[_expression_pb2.ExpressionInt, _Mapping]]] = ..., status: _Optional[_Iterable[_Union[_expression_pb2.ExpressionEnum, _Mapping]]] = ..., score: _Optional[_Iterable[_Union[_expression_pb2.ExpressionFloat, _Mapping]]] = ..., is_bookmarked: _Optional[_Iterable[_Union[_expression_pb2.ExpressionBool, _Mapping]]] = ..., difficulty_rating: _Optional[_Iterable[_Union[_expression_pb2.ExpressionInt, _Mapping]]] = ...) -> None: ...
     OFFSET_FIELD_NUMBER: _ClassVar[int]
     SIZE_FIELD_NUMBER: _ClassVar[int]
     SEARCH_FIELD_NUMBER: _ClassVar[int]
