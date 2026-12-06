@@ -134,6 +134,33 @@ class ListProblemsOutput(_message.Message):
     next_page_cursor: str
     def __init__(self, total: _Optional[int] = ..., items: _Optional[_Iterable[_Union[_problem_pb2.Problem, _Mapping]]] = ..., next_page_cursor: _Optional[str] = ...) -> None: ...
 
+class AggregateProblemsInput(_message.Message):
+    __slots__ = ("group_by", "filters")
+    class Dimension(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+        __slots__ = ()
+        UNKNOWN_DIMENSION: _ClassVar[AggregateProblemsInput.Dimension]
+        DIFFICULTY: _ClassVar[AggregateProblemsInput.Dimension]
+    UNKNOWN_DIMENSION: AggregateProblemsInput.Dimension
+    DIFFICULTY: AggregateProblemsInput.Dimension
+    GROUP_BY_FIELD_NUMBER: _ClassVar[int]
+    FILTERS_FIELD_NUMBER: _ClassVar[int]
+    group_by: _containers.RepeatedScalarFieldContainer[AggregateProblemsInput.Dimension]
+    filters: ListProblemsInput.Filter
+    def __init__(self, group_by: _Optional[_Iterable[_Union[AggregateProblemsInput.Dimension, str]]] = ..., filters: _Optional[_Union[ListProblemsInput.Filter, _Mapping]] = ...) -> None: ...
+
+class AggregateProblemsOutput(_message.Message):
+    __slots__ = ("buckets",)
+    class Bucket(_message.Message):
+        __slots__ = ("dimensions", "problem_count")
+        DIMENSIONS_FIELD_NUMBER: _ClassVar[int]
+        PROBLEM_COUNT_FIELD_NUMBER: _ClassVar[int]
+        dimensions: _containers.RepeatedScalarFieldContainer[str]
+        problem_count: int
+        def __init__(self, dimensions: _Optional[_Iterable[str]] = ..., problem_count: _Optional[int] = ...) -> None: ...
+    BUCKETS_FIELD_NUMBER: _ClassVar[int]
+    buckets: _containers.RepeatedCompositeFieldContainer[AggregateProblemsOutput.Bucket]
+    def __init__(self, buckets: _Optional[_Iterable[_Union[AggregateProblemsOutput.Bucket, _Mapping]]] = ...) -> None: ...
+
 class UpdateVisibilityInput(_message.Message):
     __slots__ = ("problem_id", "visible")
     PROBLEM_ID_FIELD_NUMBER: _ClassVar[int]

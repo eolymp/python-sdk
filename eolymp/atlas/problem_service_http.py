@@ -78,6 +78,17 @@ class ProblemServiceClient:
             **kwargs,
         )
 
+    def AggregateProblems(self, request, **kwargs):
+        path = "/problems:aggregate"
+
+        return self.transport.request(
+            method="GET",
+            url=self.url+path,
+            request_data=request,
+            response_symbol=_sym_db.GetSymbol("eolymp.atlas.AggregateProblemsOutput"),
+            **kwargs,
+        )
+
     def SyncProblem(self, request, **kwargs):
         path = "/problems/"+urllib.parse.quote(request.problem_id)+"/sync"
 
