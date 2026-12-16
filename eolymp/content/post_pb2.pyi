@@ -46,15 +46,17 @@ class Post(_message.Message):
         unset_labels: bool
         def __init__(self, type_id: _Optional[str] = ..., featured: _Optional[bool] = ..., pinned: _Optional[bool] = ..., automatic: _Optional[bool] = ..., content: _Optional[_Union[_content_pb2.Content, _Mapping]] = ..., labels: _Optional[_Iterable[str]] = ..., unset_labels: _Optional[bool] = ...) -> None: ...
     class Image(_message.Message):
-        __slots__ = ("src", "width", "height")
+        __slots__ = ("src", "width", "height", "src_dark")
         SRC_FIELD_NUMBER: _ClassVar[int]
         WIDTH_FIELD_NUMBER: _ClassVar[int]
         HEIGHT_FIELD_NUMBER: _ClassVar[int]
         CLASS_FIELD_NUMBER: _ClassVar[int]
+        SRC_DARK_FIELD_NUMBER: _ClassVar[int]
         src: str
         width: int
         height: int
-        def __init__(self, src: _Optional[str] = ..., width: _Optional[int] = ..., height: _Optional[int] = ..., **kwargs) -> None: ...
+        src_dark: str
+        def __init__(self, src: _Optional[str] = ..., width: _Optional[int] = ..., height: _Optional[int] = ..., src_dark: _Optional[str] = ..., **kwargs) -> None: ...
     class Preview(_message.Message):
         __slots__ = ("title", "image", "content")
         TITLE_FIELD_NUMBER: _ClassVar[int]
