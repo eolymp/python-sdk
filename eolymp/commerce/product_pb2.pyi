@@ -63,7 +63,7 @@ class Product(_message.Message):
         label: str
         def __init__(self, key: _Optional[str] = ..., label: _Optional[str] = ...) -> None: ...
     class Variant(_message.Message):
-        __slots__ = ("id", "product_id", "name", "position", "values", "images", "out_of_stock", "max_quantity", "available_quantity")
+        __slots__ = ("id", "product_id", "name", "position", "values", "images", "out_of_stock", "backorder", "max_quantity", "available_quantity")
         class Patch(_message.Message):
             __slots__ = ("name", "position", "values", "images", "unset_images", "available_quantity")
             class ValuesEntry(_message.Message):
@@ -100,6 +100,7 @@ class Product(_message.Message):
         VALUES_FIELD_NUMBER: _ClassVar[int]
         IMAGES_FIELD_NUMBER: _ClassVar[int]
         OUT_OF_STOCK_FIELD_NUMBER: _ClassVar[int]
+        BACKORDER_FIELD_NUMBER: _ClassVar[int]
         MAX_QUANTITY_FIELD_NUMBER: _ClassVar[int]
         AVAILABLE_QUANTITY_FIELD_NUMBER: _ClassVar[int]
         id: str
@@ -109,9 +110,10 @@ class Product(_message.Message):
         values: _containers.ScalarMap[str, str]
         images: _containers.RepeatedScalarFieldContainer[str]
         out_of_stock: bool
+        backorder: bool
         max_quantity: int
         available_quantity: int
-        def __init__(self, id: _Optional[str] = ..., product_id: _Optional[str] = ..., name: _Optional[str] = ..., position: _Optional[int] = ..., values: _Optional[_Mapping[str, str]] = ..., images: _Optional[_Iterable[str]] = ..., out_of_stock: _Optional[bool] = ..., max_quantity: _Optional[int] = ..., available_quantity: _Optional[int] = ...) -> None: ...
+        def __init__(self, id: _Optional[str] = ..., product_id: _Optional[str] = ..., name: _Optional[str] = ..., position: _Optional[int] = ..., values: _Optional[_Mapping[str, str]] = ..., images: _Optional[_Iterable[str]] = ..., out_of_stock: _Optional[bool] = ..., backorder: _Optional[bool] = ..., max_quantity: _Optional[int] = ..., available_quantity: _Optional[int] = ...) -> None: ...
     class Translation(_message.Message):
         __slots__ = ("id", "locale", "name", "summary", "description", "attributes")
         ID_FIELD_NUMBER: _ClassVar[int]
