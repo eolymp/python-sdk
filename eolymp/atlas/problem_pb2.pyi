@@ -1,5 +1,8 @@
+import datetime
+
 from eolymp.annotations import mcp_pb2 as _mcp_pb2
 from eolymp.ecm import content_pb2 as _content_pb2
+from google.protobuf import timestamp_pb2 as _timestamp_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
@@ -10,7 +13,7 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class Problem(_message.Message):
-    __slots__ = ("id", "url", "resource_link", "space_link", "console_link", "type", "number", "visible", "origin", "language", "title", "content", "download_link", "author", "source", "languages", "topics", "score", "constraints", "acceptance_rate", "submissions_count", "submissions_accepted", "rating", "difficulty", "difficulty_rating", "difficulty_rating_estimated", "examples")
+    __slots__ = ("id", "url", "resource_link", "space_link", "console_link", "type", "number", "visible", "origin", "language", "title", "content", "download_link", "author", "source", "languages", "topics", "score", "constraints", "acceptance_rate", "submissions_count", "submissions_accepted", "rating", "difficulty", "difficulty_rating", "difficulty_rating_estimated", "featured_on", "examples")
     class Type(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
         __slots__ = ()
         UNKNOWN_TYPE: _ClassVar[Problem.Type]
@@ -47,7 +50,7 @@ class Problem(_message.Message):
         RATING_VALUE: Problem.Extra.Field
         def __init__(self) -> None: ...
     class Patch(_message.Message):
-        __slots__ = ("number", "visible", "origin", "topics", "difficulty", "unset_topics", "type", "difficulty_rating", "difficulty_rating_estimated")
+        __slots__ = ("number", "visible", "origin", "topics", "difficulty", "unset_topics", "type", "difficulty_rating", "difficulty_rating_estimated", "featured_on")
         NUMBER_FIELD_NUMBER: _ClassVar[int]
         VISIBLE_FIELD_NUMBER: _ClassVar[int]
         ORIGIN_FIELD_NUMBER: _ClassVar[int]
@@ -57,6 +60,7 @@ class Problem(_message.Message):
         TYPE_FIELD_NUMBER: _ClassVar[int]
         DIFFICULTY_RATING_FIELD_NUMBER: _ClassVar[int]
         DIFFICULTY_RATING_ESTIMATED_FIELD_NUMBER: _ClassVar[int]
+        FEATURED_ON_FIELD_NUMBER: _ClassVar[int]
         number: int
         visible: bool
         origin: str
@@ -66,7 +70,8 @@ class Problem(_message.Message):
         type: Problem.Type
         difficulty_rating: int
         difficulty_rating_estimated: bool
-        def __init__(self, number: _Optional[int] = ..., visible: _Optional[bool] = ..., origin: _Optional[str] = ..., topics: _Optional[_Iterable[str]] = ..., difficulty: _Optional[int] = ..., unset_topics: _Optional[bool] = ..., type: _Optional[_Union[Problem.Type, str]] = ..., difficulty_rating: _Optional[int] = ..., difficulty_rating_estimated: _Optional[bool] = ...) -> None: ...
+        featured_on: _timestamp_pb2.Timestamp
+        def __init__(self, number: _Optional[int] = ..., visible: _Optional[bool] = ..., origin: _Optional[str] = ..., topics: _Optional[_Iterable[str]] = ..., difficulty: _Optional[int] = ..., unset_topics: _Optional[bool] = ..., type: _Optional[_Union[Problem.Type, str]] = ..., difficulty_rating: _Optional[int] = ..., difficulty_rating_estimated: _Optional[bool] = ..., featured_on: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
     class Constraints(_message.Message):
         __slots__ = ("time_limit_min", "time_limit_max", "cpu_limit_min", "cpu_limit_max", "memory_limit_min", "memory_limit_max")
         TIME_LIMIT_MIN_FIELD_NUMBER: _ClassVar[int]
@@ -135,6 +140,7 @@ class Problem(_message.Message):
     DIFFICULTY_FIELD_NUMBER: _ClassVar[int]
     DIFFICULTY_RATING_FIELD_NUMBER: _ClassVar[int]
     DIFFICULTY_RATING_ESTIMATED_FIELD_NUMBER: _ClassVar[int]
+    FEATURED_ON_FIELD_NUMBER: _ClassVar[int]
     EXAMPLES_FIELD_NUMBER: _ClassVar[int]
     id: str
     url: str
@@ -162,5 +168,6 @@ class Problem(_message.Message):
     difficulty: int
     difficulty_rating: int
     difficulty_rating_estimated: bool
+    featured_on: _timestamp_pb2.Timestamp
     examples: _containers.RepeatedCompositeFieldContainer[Problem.Example]
-    def __init__(self, id: _Optional[str] = ..., url: _Optional[str] = ..., resource_link: _Optional[str] = ..., space_link: _Optional[str] = ..., console_link: _Optional[str] = ..., type: _Optional[_Union[Problem.Type, str]] = ..., number: _Optional[int] = ..., visible: _Optional[bool] = ..., origin: _Optional[str] = ..., language: _Optional[str] = ..., title: _Optional[str] = ..., content: _Optional[_Union[_content_pb2.Content, _Mapping]] = ..., download_link: _Optional[str] = ..., author: _Optional[str] = ..., source: _Optional[str] = ..., languages: _Optional[_Iterable[str]] = ..., topics: _Optional[_Iterable[str]] = ..., score: _Optional[float] = ..., constraints: _Optional[_Union[Problem.Constraints, _Mapping]] = ..., acceptance_rate: _Optional[float] = ..., submissions_count: _Optional[int] = ..., submissions_accepted: _Optional[int] = ..., rating: _Optional[_Union[Problem.Rating, _Mapping]] = ..., difficulty: _Optional[int] = ..., difficulty_rating: _Optional[int] = ..., difficulty_rating_estimated: _Optional[bool] = ..., examples: _Optional[_Iterable[_Union[Problem.Example, _Mapping]]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., url: _Optional[str] = ..., resource_link: _Optional[str] = ..., space_link: _Optional[str] = ..., console_link: _Optional[str] = ..., type: _Optional[_Union[Problem.Type, str]] = ..., number: _Optional[int] = ..., visible: _Optional[bool] = ..., origin: _Optional[str] = ..., language: _Optional[str] = ..., title: _Optional[str] = ..., content: _Optional[_Union[_content_pb2.Content, _Mapping]] = ..., download_link: _Optional[str] = ..., author: _Optional[str] = ..., source: _Optional[str] = ..., languages: _Optional[_Iterable[str]] = ..., topics: _Optional[_Iterable[str]] = ..., score: _Optional[float] = ..., constraints: _Optional[_Union[Problem.Constraints, _Mapping]] = ..., acceptance_rate: _Optional[float] = ..., submissions_count: _Optional[int] = ..., submissions_accepted: _Optional[int] = ..., rating: _Optional[_Union[Problem.Rating, _Mapping]] = ..., difficulty: _Optional[int] = ..., difficulty_rating: _Optional[int] = ..., difficulty_rating_estimated: _Optional[bool] = ..., featured_on: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., examples: _Optional[_Iterable[_Union[Problem.Example, _Mapping]]] = ...) -> None: ...
