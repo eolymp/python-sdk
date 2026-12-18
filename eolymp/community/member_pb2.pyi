@@ -75,16 +75,18 @@ class Member(_message.Message):
         ghost: _member_ghost_pb2.Ghost.Patch
         def __init__(self, inactive: _Optional[bool] = ..., unofficial: _Optional[bool] = ..., active_period_start: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., active_period_end: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., groups: _Optional[_Iterable[str]] = ..., unset_groups: _Optional[bool] = ..., remove_groups: _Optional[_Iterable[str]] = ..., add_groups: _Optional[_Iterable[str]] = ..., attributes: _Optional[_Iterable[_Union[_attribute_pb2.Attribute.Value, _Mapping]]] = ..., user: _Optional[_Union[_member_user_pb2.User.Patch, _Mapping]] = ..., team: _Optional[_Union[_member_team_pb2.Team.Patch, _Mapping]] = ..., ghost: _Optional[_Union[_member_ghost_pb2.Ghost.Patch, _Mapping]] = ...) -> None: ...
     class Stats(_message.Message):
-        __slots__ = ("streak", "problems_solved", "submissions_accepted", "submissions_total")
+        __slots__ = ("streak", "best_streak", "problems_solved", "submissions_accepted", "submissions_total")
         STREAK_FIELD_NUMBER: _ClassVar[int]
+        BEST_STREAK_FIELD_NUMBER: _ClassVar[int]
         PROBLEMS_SOLVED_FIELD_NUMBER: _ClassVar[int]
         SUBMISSIONS_ACCEPTED_FIELD_NUMBER: _ClassVar[int]
         SUBMISSIONS_TOTAL_FIELD_NUMBER: _ClassVar[int]
         streak: int
+        best_streak: int
         problems_solved: int
         submissions_accepted: int
         submissions_total: int
-        def __init__(self, streak: _Optional[int] = ..., problems_solved: _Optional[int] = ..., submissions_accepted: _Optional[int] = ..., submissions_total: _Optional[int] = ...) -> None: ...
+        def __init__(self, streak: _Optional[int] = ..., best_streak: _Optional[int] = ..., problems_solved: _Optional[int] = ..., submissions_accepted: _Optional[int] = ..., submissions_total: _Optional[int] = ...) -> None: ...
     class MetadataEntry(_message.Message):
         __slots__ = ("key", "value")
         KEY_FIELD_NUMBER: _ClassVar[int]
