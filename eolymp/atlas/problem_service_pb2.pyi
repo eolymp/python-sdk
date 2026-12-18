@@ -4,6 +4,7 @@ from eolymp.annotations import mcp_pb2 as _mcp_pb2
 from eolymp.annotations import namespace_pb2 as _namespace_pb2
 from eolymp.annotations import ratelimit_pb2 as _ratelimit_pb2
 from eolymp.annotations import scope_pb2 as _scope_pb2
+from eolymp.atlas import featured_day_pb2 as _featured_day_pb2
 from eolymp.atlas import problem_pb2 as _problem_pb2
 from eolymp.atlas import statement_pb2 as _statement_pb2
 from eolymp.atlas import version_pb2 as _version_pb2
@@ -68,6 +69,18 @@ class DescribeProblemOutput(_message.Message):
     PROBLEM_FIELD_NUMBER: _ClassVar[int]
     problem: _problem_pb2.Problem
     def __init__(self, problem: _Optional[_Union[_problem_pb2.Problem, _Mapping]] = ...) -> None: ...
+
+class DescribeFeaturedDayInput(_message.Message):
+    __slots__ = ("day",)
+    DAY_FIELD_NUMBER: _ClassVar[int]
+    day: str
+    def __init__(self, day: _Optional[str] = ...) -> None: ...
+
+class DescribeFeaturedDayOutput(_message.Message):
+    __slots__ = ("day",)
+    DAY_FIELD_NUMBER: _ClassVar[int]
+    day: _featured_day_pb2.FeaturedDay
+    def __init__(self, day: _Optional[_Union[_featured_day_pb2.FeaturedDay, _Mapping]] = ...) -> None: ...
 
 class ListProblemsInput(_message.Message):
     __slots__ = ("after", "offset", "size", "search", "filters", "sort", "order", "locale", "extra")

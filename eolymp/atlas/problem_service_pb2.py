@@ -28,6 +28,7 @@ from eolymp.annotations import mcp_pb2 as eolymp_dot_annotations_dot_mcp__pb2
 from eolymp.annotations import namespace_pb2 as eolymp_dot_annotations_dot_namespace__pb2
 from eolymp.annotations import ratelimit_pb2 as eolymp_dot_annotations_dot_ratelimit__pb2
 from eolymp.annotations import scope_pb2 as eolymp_dot_annotations_dot_scope__pb2
+from eolymp.atlas import featured_day_pb2 as eolymp_dot_atlas_dot_featured__day__pb2
 from eolymp.atlas import problem_pb2 as eolymp_dot_atlas_dot_problem__pb2
 from eolymp.atlas import statement_pb2 as eolymp_dot_atlas_dot_statement__pb2
 from eolymp.atlas import version_pb2 as eolymp_dot_atlas_dot_version__pb2
@@ -36,7 +37,7 @@ from eolymp.wellknown import direction_pb2 as eolymp_dot_wellknown_dot_direction
 from eolymp.wellknown import expression_pb2 as eolymp_dot_wellknown_dot_expression__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\"eolymp/atlas/problem_service.proto\x12\x0c\x65olymp.atlas\x1a\x1e\x65olymp/annotations/audit.proto\x1a\x1d\x65olymp/annotations/http.proto\x1a\x1c\x65olymp/annotations/mcp.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1e\x65olymp/annotations/scope.proto\x1a\x1a\x65olymp/atlas/problem.proto\x1a\x1c\x65olymp/atlas/statement.proto\x1a\x1a\x65olymp/atlas/version.proto\x1a\x1c\x65olymp/runtime/runtime.proto\x1a eolymp/wellknown/direction.proto\x1a!eolymp/wellknown/expression.proto\"\x8a\x01\n\x13ProblemChangedEvent\x12%\n\x06\x62\x65\x66ore\x18\x01 \x01(\x0b\x32\x15.eolymp.atlas.Problem\x12$\n\x05\x61\x66ter\x18\x02 \x01(\x0b\x32\x15.eolymp.atlas.Problem\x12&\n\x07version\x18\x03 \x01(\x0b\x32\x15.eolymp.atlas.Version\"h\n\x12\x43reateProblemInput\x12&\n\x07problem\x18\x01 \x01(\x0b\x32\x15.eolymp.atlas.Problem\x12*\n\tstatement\x18\x02 \x01(\x0b\x32\x17.eolymp.atlas.Statement\")\n\x13\x43reateProblemOutput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\"(\n\x12\x44\x65leteProblemInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\"\x15\n\x13\x44\x65leteProblemOutput\"n\n\x14\x44\x65scribeProblemInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x0f\n\x06locale\x18\xe2\x08 \x01(\t\x12\x31\n\x05\x65xtra\x18\xe3\x08 \x03(\x0e\x32!.eolymp.atlas.Problem.Extra.Field\"?\n\x15\x44\x65scribeProblemOutput\x12&\n\x07problem\x18\x01 \x01(\x0b\x32\x15.eolymp.atlas.Problem\"\xac\t\n\x11ListProblemsInput\x12\r\n\x05\x61\x66ter\x18\x0c \x01(\t\x12\x0e\n\x06offset\x18\n \x01(\x05\x12\x0c\n\x04size\x18\x0b \x01(\x05\x12\x0e\n\x06search\x18\x14 \x01(\t\x12\x37\n\x07\x66ilters\x18( \x01(\x0b\x32&.eolymp.atlas.ListProblemsInput.Filter\x12\x36\n\x04sort\x18\x32 \x01(\x0e\x32(.eolymp.atlas.ListProblemsInput.Sortable\x12*\n\x05order\x18\x33 \x01(\x0e\x32\x1b.eolymp.wellknown.Direction\x12\x0f\n\x06locale\x18\xe2\x08 \x01(\t\x12\x31\n\x05\x65xtra\x18\xe3\x08 \x03(\x0e\x32!.eolymp.atlas.Problem.Extra.Field\x1a\x9e\x06\n\x06\x46ilter\x12*\n\x02id\x18\x01 \x03(\x0b\x32\x1e.eolymp.wellknown.ExpressionID\x12\x80\x02\n\x08topic_id\x18\x02 \x03(\x0b\x32\x1e.eolymp.wellknown.ExpressionIDB\xcd\x01\xa2\xf0\xf0\xe4\x01\xc6\x01topic IDs, obtained from `list_topics`; a topic ID is opaque and a guessed one usually names a real topic of an unrelated subject, which answers with plausible but wrong problems instead of an error\x12\x34\n\nis_visible\x18\x03 \x03(\x0b\x32 .eolymp.wellknown.ExpressionBool\x12\x34\n\nis_private\x18\x04 \x03(\x0b\x32 .eolymp.wellknown.ExpressionBool\x12/\n\x06number\x18\x05 \x03(\x0b\x32\x1f.eolymp.wellknown.ExpressionInt\x12\x33\n\ndifficulty\x18\x06 \x03(\x0b\x32\x1f.eolymp.wellknown.ExpressionInt\x12\x30\n\x06status\x18\x07 \x03(\x0b\x32 .eolymp.wellknown.ExpressionEnum\x12\x30\n\x05score\x18\t \x03(\x0b\x32!.eolymp.wellknown.ExpressionFloat\x12\x37\n\ris_bookmarked\x18\x08 \x03(\x0b\x32 .eolymp.wellknown.ExpressionBool\x12:\n\x11\x64ifficulty_rating\x18\n \x03(\x0b\x32\x1f.eolymp.wellknown.ExpressionInt\x12:\n\x0b\x66\x65\x61tured_on\x18\x0b \x03(\x0b\x32%.eolymp.wellknown.ExpressionTimestamp\"X\n\x08Sortable\x12\x0b\n\x07\x44\x45\x46\x41ULT\x10\x00\x12\n\n\x06RECENT\x10\x01\x12\x0b\n\x07POPULAR\x10\x02\x12\x15\n\x11\x44IFFICULTY_RATING\x10\x03\x12\x0f\n\x0b\x46\x45\x41TURED_ON\x10\x04\"c\n\x12ListProblemsOutput\x12\r\n\x05total\x18\x01 \x01(\x05\x12$\n\x05items\x18\x02 \x03(\x0b\x32\x15.eolymp.atlas.Problem\x12\x18\n\x10next_page_cursor\x18\x03 \x01(\t\"\xad\x02\n\x16\x41ggregateProblemsInput\x12;\n\x06metric\x18\x01 \x01(\x0e\x32+.eolymp.atlas.AggregateProblemsInput.Metric\x12@\n\x08group_by\x18\x02 \x03(\x0e\x32..eolymp.atlas.AggregateProblemsInput.Dimension\x12\x37\n\x07\x66ilters\x18( \x01(\x0b\x32&.eolymp.atlas.ListProblemsInput.Filter\"\'\n\x06Metric\x12\x12\n\x0eUNKNOWN_METRIC\x10\x00\x12\t\n\x05\x43OUNT\x10\x01\"2\n\tDimension\x12\x15\n\x11UNKNOWN_DIMENSION\x10\x00\x12\x0e\n\nDIFFICULTY\x10\x01\"\x85\x01\n\x17\x41ggregateProblemsOutput\x12=\n\x07\x62uckets\x18\x01 \x03(\x0b\x32,.eolymp.atlas.AggregateProblemsOutput.Bucket\x1a+\n\x06\x42ucket\x12\x12\n\ndimensions\x18\x02 \x03(\t\x12\r\n\x05\x63ount\x18\n \x01(\r\"<\n\x15UpdateVisibilityInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x0f\n\x07visible\x18\x02 \x01(\x08\"\x18\n\x16UpdateVisibilityOutput\"9\n\x12UpdatePrivacyInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x0f\n\x07private\x18\x02 \x01(\x08\"\x15\n\x13UpdatePrivacyOutput\"b\n\x12UpdateProblemInput\x12\x12\n\nproblem_id\x18\x02 \x01(\t\x12,\n\x07problem\x18\x04 \x01(\x0b\x32\x1b.eolymp.atlas.Problem.PatchJ\x04\x08\x01\x10\x02J\x04\x08\x03\x10\x04\"\x15\n\x13UpdateProblemOutput\"&\n\x10SyncProblemInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\"\x13\n\x11SyncProblemOutput\"=\n\x12ImportProblemInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x13\n\x0b\x61rchive_url\x18\x02 \x01(\t\"\x15\n\x13ImportProblemOutput\"\xa6\x03\n\x11ListVersionsInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x0e\n\x06offset\x18\n \x01(\x05\x12\x0c\n\x04size\x18\x0b \x01(\x05\x12\r\n\x05\x61\x66ter\x18\x0c \x01(\t\x12\x37\n\x07\x66ilters\x18( \x01(\x0b\x32&.eolymp.atlas.ListVersionsInput.Filter\x1a\x96\x02\n\x06\x46ilter\x12/\n\x06number\x18\x01 \x03(\x0b\x32\x1f.eolymp.wellknown.ExpressionInt\x12\x32\n\ncreated_by\x18\x02 \x03(\x0b\x32\x1e.eolymp.wellknown.ExpressionID\x12\x39\n\ncreated_at\x18\x03 \x03(\x0b\x32%.eolymp.wellknown.ExpressionTimestamp\x12\x33\n\tchange_op\x18\x04 \x03(\x0b\x32 .eolymp.wellknown.ExpressionEnum\x12\x37\n\x0b\x63hange_path\x18\x05 \x03(\x0b\x32\".eolymp.wellknown.ExpressionString\"c\n\x12ListVersionsOutput\x12\r\n\x05total\x18\x01 \x01(\x05\x12$\n\x05items\x18\x02 \x03(\x0b\x32\x15.eolymp.atlas.Version\x12\x18\n\x10next_page_cursor\x18\x03 \x01(\t\"F\n\x10RateProblemInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\r\n\x05stars\x18\x02 \x01(\r\x12\x0f\n\x07\x63omment\x18\x03 \x01(\t\"A\n\x11RateProblemOutput\x12,\n\x06rating\x18\x01 \x01(\x0b\x32\x1c.eolymp.atlas.Problem.Rating\"\'\n\x11ListRuntimesInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\"K\n\x12ListRuntimesOutput\x12\r\n\x05total\x18\x01 \x01(\x05\x12&\n\x05items\x18\x02 \x03(\x0b\x32\x17.eolymp.runtime.Runtime\"9\n\x12\x45xportProblemInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x0f\n\x07version\x18\x64 \x01(\r\"+\n\x13\x45xportProblemOutput\x12\x14\n\x0csnapshot_url\x18\x01 \x01(\t2\xa9\x10\n\x0eProblemService\x12\x99\x01\n\rCreateProblem\x12 .eolymp.atlas.CreateProblemInput\x1a!.eolymp.atlas.CreateProblemOutput\"C\xea\xe2\n\x0b\xf5\xe2\n\n\xd7#>\xf8\xe2\n\x05\x82\xe3\n\x17\x8a\xe3\n\x13\x61tlas:problem:write\xa2\xe3\n\x04\xa8\xe3\n\x02\x82\xd3\xe4\x93\x02\x0b\"\t/problems\x12\xa6\x01\n\rUpdateProblem\x12 .eolymp.atlas.UpdateProblemInput\x1a!.eolymp.atlas.UpdateProblemOutput\"P\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0\x41\xf8\xe2\nd\x82\xe3\n\x17\x8a\xe3\n\x13\x61tlas:problem:write\xa2\xe3\n\x04\xa8\xe3\n\x02\x82\xd3\xe4\x93\x02\x18\x1a\x16/problems/{problem_id}\x12\xa6\x01\n\rDeleteProblem\x12 .eolymp.atlas.DeleteProblemInput\x1a!.eolymp.atlas.DeleteProblemOutput\"P\xea\xe2\n\x0b\xf5\xe2\n\n\xd7#>\xf8\xe2\n\x05\x82\xe3\n\x17\x8a\xe3\n\x13\x61tlas:problem:write\xa2\xe3\n\x04\xa8\xe3\n\x03\x82\xd3\xe4\x93\x02\x18*\x16/problems/{problem_id}\x12\xac\x01\n\x0f\x44\x65scribeProblem\x12\".eolymp.atlas.DescribeProblemInput\x1a#.eolymp.atlas.DescribeProblemOutput\"P\xea\xe2\n\x0c\xf5\xe2\n\x00\x00HB\xf8\xe2\n\xfa\x01\x82\xe3\n\x16\x8a\xe3\n\x12\x61tlas:problem:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x18\x12\x16/problems/{problem_id}\x12\x95\x01\n\x0cListProblems\x12\x1f.eolymp.atlas.ListProblemsInput\x1a .eolymp.atlas.ListProblemsOutput\"B\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0\x41\xf8\xe2\nd\x82\xe3\n\x16\x8a\xe3\n\x12\x61tlas:problem:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x0b\x12\t/problems\x12\xae\x01\n\x11\x41ggregateProblems\x12$.eolymp.atlas.AggregateProblemsInput\x1a%.eolymp.atlas.AggregateProblemsOutput\"L\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0\x41\xf8\xe2\nd\x82\xe3\n\x16\x8a\xe3\n\x12\x61tlas:problem:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x15\x12\x13/problems:aggregate\x12\xa5\x01\n\x0bSyncProblem\x12\x1e.eolymp.atlas.SyncProblemInput\x1a\x1f.eolymp.atlas.SyncProblemOutput\"U\xea\xe2\n\x0b\xf5\xe2\n\n\xd7#>\xf8\xe2\n\x05\x82\xe3\n\x17\x8a\xe3\n\x13\x61tlas:problem:write\xa2\xe3\n\x04\xa8\xe3\n\x02\x82\xd3\xe4\x93\x02\x1d\"\x1b/problems/{problem_id}/sync\x12\xad\x01\n\rImportProblem\x12 .eolymp.atlas.ImportProblemInput\x1a!.eolymp.atlas.ImportProblemOutput\"W\xea\xe2\n\x0b\xf5\xe2\n\n\xd7#>\xf8\xe2\n\x05\x82\xe3\n\x17\x8a\xe3\n\x13\x61tlas:problem:write\xa2\xe3\n\x04\xa8\xe3\n\x02\x82\xd3\xe4\x93\x02\x1f\"\x1d/problems/{problem_id}/import\x12\xae\x01\n\x0bRateProblem\x12\x1e.eolymp.atlas.RateProblemInput\x1a\x1f.eolymp.atlas.RateProblemOutput\"^\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\x00@\xf8\xe2\n\n\xa2\xe3\n\x04\xa8\xe3\n\x02\x82\xd3\xe4\x93\x02\x41\"\x1e/problems/{problem_id}/ratingsZ\x1f\"\x1d/problems/{problem_id}/rating\x12\xac\x01\n\x0cListVersions\x12\x1f.eolymp.atlas.ListVersionsInput\x1a .eolymp.atlas.ListVersionsOutput\"Y\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0@\xf8\xe2\n2\x82\xe3\n\x17\x8a\xe3\n\x13\x61tlas:problem:write\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02!\x12\x1f/problems/{problem_id}/versions\x12\xaa\x01\n\x0cListRuntimes\x12\x1f.eolymp.atlas.ListRuntimesInput\x1a .eolymp.atlas.ListRuntimesOutput\"W\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0@\xf8\xe2\n\x19\x82\xe3\n\x16\x8a\xe3\n\x12\x61tlas:problem:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02 \x12\x1e/problems/{problem_id}/runtime\x12\xae\x01\n\rExportProblem\x12 .eolymp.atlas.ExportProblemInput\x1a!.eolymp.atlas.ExportProblemOutput\"X\xea\xe2\n\x0b\xf5\xe2\n\n\xd7#>\xf8\xe2\n\x05\x82\xe3\n\x16\x8a\xe3\n\x12\x61tlas:problem:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02!\x12\x1f/problems/{problem_id}/snapshot\x1a\x1b\x82\xf0\xf0\xe4\x01\x15\x65olymp.universe.SpaceB-Z+github.com/eolymp/go-sdk/eolymp/atlas;atlasb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\"eolymp/atlas/problem_service.proto\x12\x0c\x65olymp.atlas\x1a\x1e\x65olymp/annotations/audit.proto\x1a\x1d\x65olymp/annotations/http.proto\x1a\x1c\x65olymp/annotations/mcp.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1e\x65olymp/annotations/scope.proto\x1a\x1f\x65olymp/atlas/featured_day.proto\x1a\x1a\x65olymp/atlas/problem.proto\x1a\x1c\x65olymp/atlas/statement.proto\x1a\x1a\x65olymp/atlas/version.proto\x1a\x1c\x65olymp/runtime/runtime.proto\x1a eolymp/wellknown/direction.proto\x1a!eolymp/wellknown/expression.proto\"\x8a\x01\n\x13ProblemChangedEvent\x12%\n\x06\x62\x65\x66ore\x18\x01 \x01(\x0b\x32\x15.eolymp.atlas.Problem\x12$\n\x05\x61\x66ter\x18\x02 \x01(\x0b\x32\x15.eolymp.atlas.Problem\x12&\n\x07version\x18\x03 \x01(\x0b\x32\x15.eolymp.atlas.Version\"h\n\x12\x43reateProblemInput\x12&\n\x07problem\x18\x01 \x01(\x0b\x32\x15.eolymp.atlas.Problem\x12*\n\tstatement\x18\x02 \x01(\x0b\x32\x17.eolymp.atlas.Statement\")\n\x13\x43reateProblemOutput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\"(\n\x12\x44\x65leteProblemInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\"\x15\n\x13\x44\x65leteProblemOutput\"n\n\x14\x44\x65scribeProblemInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x0f\n\x06locale\x18\xe2\x08 \x01(\t\x12\x31\n\x05\x65xtra\x18\xe3\x08 \x03(\x0e\x32!.eolymp.atlas.Problem.Extra.Field\"?\n\x15\x44\x65scribeProblemOutput\x12&\n\x07problem\x18\x01 \x01(\x0b\x32\x15.eolymp.atlas.Problem\"\'\n\x18\x44\x65scribeFeaturedDayInput\x12\x0b\n\x03\x64\x61y\x18\x01 \x01(\t\"C\n\x19\x44\x65scribeFeaturedDayOutput\x12&\n\x03\x64\x61y\x18\x01 \x01(\x0b\x32\x19.eolymp.atlas.FeaturedDay\"\xac\t\n\x11ListProblemsInput\x12\r\n\x05\x61\x66ter\x18\x0c \x01(\t\x12\x0e\n\x06offset\x18\n \x01(\x05\x12\x0c\n\x04size\x18\x0b \x01(\x05\x12\x0e\n\x06search\x18\x14 \x01(\t\x12\x37\n\x07\x66ilters\x18( \x01(\x0b\x32&.eolymp.atlas.ListProblemsInput.Filter\x12\x36\n\x04sort\x18\x32 \x01(\x0e\x32(.eolymp.atlas.ListProblemsInput.Sortable\x12*\n\x05order\x18\x33 \x01(\x0e\x32\x1b.eolymp.wellknown.Direction\x12\x0f\n\x06locale\x18\xe2\x08 \x01(\t\x12\x31\n\x05\x65xtra\x18\xe3\x08 \x03(\x0e\x32!.eolymp.atlas.Problem.Extra.Field\x1a\x9e\x06\n\x06\x46ilter\x12*\n\x02id\x18\x01 \x03(\x0b\x32\x1e.eolymp.wellknown.ExpressionID\x12\x80\x02\n\x08topic_id\x18\x02 \x03(\x0b\x32\x1e.eolymp.wellknown.ExpressionIDB\xcd\x01\xa2\xf0\xf0\xe4\x01\xc6\x01topic IDs, obtained from `list_topics`; a topic ID is opaque and a guessed one usually names a real topic of an unrelated subject, which answers with plausible but wrong problems instead of an error\x12\x34\n\nis_visible\x18\x03 \x03(\x0b\x32 .eolymp.wellknown.ExpressionBool\x12\x34\n\nis_private\x18\x04 \x03(\x0b\x32 .eolymp.wellknown.ExpressionBool\x12/\n\x06number\x18\x05 \x03(\x0b\x32\x1f.eolymp.wellknown.ExpressionInt\x12\x33\n\ndifficulty\x18\x06 \x03(\x0b\x32\x1f.eolymp.wellknown.ExpressionInt\x12\x30\n\x06status\x18\x07 \x03(\x0b\x32 .eolymp.wellknown.ExpressionEnum\x12\x30\n\x05score\x18\t \x03(\x0b\x32!.eolymp.wellknown.ExpressionFloat\x12\x37\n\ris_bookmarked\x18\x08 \x03(\x0b\x32 .eolymp.wellknown.ExpressionBool\x12:\n\x11\x64ifficulty_rating\x18\n \x03(\x0b\x32\x1f.eolymp.wellknown.ExpressionInt\x12:\n\x0b\x66\x65\x61tured_on\x18\x0b \x03(\x0b\x32%.eolymp.wellknown.ExpressionTimestamp\"X\n\x08Sortable\x12\x0b\n\x07\x44\x45\x46\x41ULT\x10\x00\x12\n\n\x06RECENT\x10\x01\x12\x0b\n\x07POPULAR\x10\x02\x12\x15\n\x11\x44IFFICULTY_RATING\x10\x03\x12\x0f\n\x0b\x46\x45\x41TURED_ON\x10\x04\"c\n\x12ListProblemsOutput\x12\r\n\x05total\x18\x01 \x01(\x05\x12$\n\x05items\x18\x02 \x03(\x0b\x32\x15.eolymp.atlas.Problem\x12\x18\n\x10next_page_cursor\x18\x03 \x01(\t\"\xad\x02\n\x16\x41ggregateProblemsInput\x12;\n\x06metric\x18\x01 \x01(\x0e\x32+.eolymp.atlas.AggregateProblemsInput.Metric\x12@\n\x08group_by\x18\x02 \x03(\x0e\x32..eolymp.atlas.AggregateProblemsInput.Dimension\x12\x37\n\x07\x66ilters\x18( \x01(\x0b\x32&.eolymp.atlas.ListProblemsInput.Filter\"\'\n\x06Metric\x12\x12\n\x0eUNKNOWN_METRIC\x10\x00\x12\t\n\x05\x43OUNT\x10\x01\"2\n\tDimension\x12\x15\n\x11UNKNOWN_DIMENSION\x10\x00\x12\x0e\n\nDIFFICULTY\x10\x01\"\x85\x01\n\x17\x41ggregateProblemsOutput\x12=\n\x07\x62uckets\x18\x01 \x03(\x0b\x32,.eolymp.atlas.AggregateProblemsOutput.Bucket\x1a+\n\x06\x42ucket\x12\x12\n\ndimensions\x18\x02 \x03(\t\x12\r\n\x05\x63ount\x18\n \x01(\r\"<\n\x15UpdateVisibilityInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x0f\n\x07visible\x18\x02 \x01(\x08\"\x18\n\x16UpdateVisibilityOutput\"9\n\x12UpdatePrivacyInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x0f\n\x07private\x18\x02 \x01(\x08\"\x15\n\x13UpdatePrivacyOutput\"b\n\x12UpdateProblemInput\x12\x12\n\nproblem_id\x18\x02 \x01(\t\x12,\n\x07problem\x18\x04 \x01(\x0b\x32\x1b.eolymp.atlas.Problem.PatchJ\x04\x08\x01\x10\x02J\x04\x08\x03\x10\x04\"\x15\n\x13UpdateProblemOutput\"&\n\x10SyncProblemInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\"\x13\n\x11SyncProblemOutput\"=\n\x12ImportProblemInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x13\n\x0b\x61rchive_url\x18\x02 \x01(\t\"\x15\n\x13ImportProblemOutput\"\xa6\x03\n\x11ListVersionsInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x0e\n\x06offset\x18\n \x01(\x05\x12\x0c\n\x04size\x18\x0b \x01(\x05\x12\r\n\x05\x61\x66ter\x18\x0c \x01(\t\x12\x37\n\x07\x66ilters\x18( \x01(\x0b\x32&.eolymp.atlas.ListVersionsInput.Filter\x1a\x96\x02\n\x06\x46ilter\x12/\n\x06number\x18\x01 \x03(\x0b\x32\x1f.eolymp.wellknown.ExpressionInt\x12\x32\n\ncreated_by\x18\x02 \x03(\x0b\x32\x1e.eolymp.wellknown.ExpressionID\x12\x39\n\ncreated_at\x18\x03 \x03(\x0b\x32%.eolymp.wellknown.ExpressionTimestamp\x12\x33\n\tchange_op\x18\x04 \x03(\x0b\x32 .eolymp.wellknown.ExpressionEnum\x12\x37\n\x0b\x63hange_path\x18\x05 \x03(\x0b\x32\".eolymp.wellknown.ExpressionString\"c\n\x12ListVersionsOutput\x12\r\n\x05total\x18\x01 \x01(\x05\x12$\n\x05items\x18\x02 \x03(\x0b\x32\x15.eolymp.atlas.Version\x12\x18\n\x10next_page_cursor\x18\x03 \x01(\t\"F\n\x10RateProblemInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\r\n\x05stars\x18\x02 \x01(\r\x12\x0f\n\x07\x63omment\x18\x03 \x01(\t\"A\n\x11RateProblemOutput\x12,\n\x06rating\x18\x01 \x01(\x0b\x32\x1c.eolymp.atlas.Problem.Rating\"\'\n\x11ListRuntimesInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\"K\n\x12ListRuntimesOutput\x12\r\n\x05total\x18\x01 \x01(\x05\x12&\n\x05items\x18\x02 \x03(\x0b\x32\x17.eolymp.runtime.Runtime\"9\n\x12\x45xportProblemInput\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x0f\n\x07version\x18\x64 \x01(\r\"+\n\x13\x45xportProblemOutput\x12\x14\n\x0csnapshot_url\x18\x01 \x01(\t2\xe2\x11\n\x0eProblemService\x12\x99\x01\n\rCreateProblem\x12 .eolymp.atlas.CreateProblemInput\x1a!.eolymp.atlas.CreateProblemOutput\"C\xea\xe2\n\x0b\xf5\xe2\n\n\xd7#>\xf8\xe2\n\x05\x82\xe3\n\x17\x8a\xe3\n\x13\x61tlas:problem:write\xa2\xe3\n\x04\xa8\xe3\n\x02\x82\xd3\xe4\x93\x02\x0b\"\t/problems\x12\xa6\x01\n\rUpdateProblem\x12 .eolymp.atlas.UpdateProblemInput\x1a!.eolymp.atlas.UpdateProblemOutput\"P\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0\x41\xf8\xe2\nd\x82\xe3\n\x17\x8a\xe3\n\x13\x61tlas:problem:write\xa2\xe3\n\x04\xa8\xe3\n\x02\x82\xd3\xe4\x93\x02\x18\x1a\x16/problems/{problem_id}\x12\xa6\x01\n\rDeleteProblem\x12 .eolymp.atlas.DeleteProblemInput\x1a!.eolymp.atlas.DeleteProblemOutput\"P\xea\xe2\n\x0b\xf5\xe2\n\n\xd7#>\xf8\xe2\n\x05\x82\xe3\n\x17\x8a\xe3\n\x13\x61tlas:problem:write\xa2\xe3\n\x04\xa8\xe3\n\x03\x82\xd3\xe4\x93\x02\x18*\x16/problems/{problem_id}\x12\xac\x01\n\x0f\x44\x65scribeProblem\x12\".eolymp.atlas.DescribeProblemInput\x1a#.eolymp.atlas.DescribeProblemOutput\"P\xea\xe2\n\x0c\xf5\xe2\n\x00\x00HB\xf8\xe2\n\xfa\x01\x82\xe3\n\x16\x8a\xe3\n\x12\x61tlas:problem:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x18\x12\x16/problems/{problem_id}\x12\x95\x01\n\x0cListProblems\x12\x1f.eolymp.atlas.ListProblemsInput\x1a .eolymp.atlas.ListProblemsOutput\"B\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0\x41\xf8\xe2\nd\x82\xe3\n\x16\x8a\xe3\n\x12\x61tlas:problem:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x0b\x12\t/problems\x12\xb6\x01\n\x13\x44\x65scribeFeaturedDay\x12&.eolymp.atlas.DescribeFeaturedDayInput\x1a\'.eolymp.atlas.DescribeFeaturedDayOutput\"N\xea\xe2\n\x0c\xf5\xe2\n\x00\x00HB\xf8\xe2\n\xfa\x01\x82\xe3\n\x16\x8a\xe3\n\x12\x61tlas:problem:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x16\x12\x14/featured-days/{day}\x12\xae\x01\n\x11\x41ggregateProblems\x12$.eolymp.atlas.AggregateProblemsInput\x1a%.eolymp.atlas.AggregateProblemsOutput\"L\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0\x41\xf8\xe2\nd\x82\xe3\n\x16\x8a\xe3\n\x12\x61tlas:problem:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x15\x12\x13/problems:aggregate\x12\xa5\x01\n\x0bSyncProblem\x12\x1e.eolymp.atlas.SyncProblemInput\x1a\x1f.eolymp.atlas.SyncProblemOutput\"U\xea\xe2\n\x0b\xf5\xe2\n\n\xd7#>\xf8\xe2\n\x05\x82\xe3\n\x17\x8a\xe3\n\x13\x61tlas:problem:write\xa2\xe3\n\x04\xa8\xe3\n\x02\x82\xd3\xe4\x93\x02\x1d\"\x1b/problems/{problem_id}/sync\x12\xad\x01\n\rImportProblem\x12 .eolymp.atlas.ImportProblemInput\x1a!.eolymp.atlas.ImportProblemOutput\"W\xea\xe2\n\x0b\xf5\xe2\n\n\xd7#>\xf8\xe2\n\x05\x82\xe3\n\x17\x8a\xe3\n\x13\x61tlas:problem:write\xa2\xe3\n\x04\xa8\xe3\n\x02\x82\xd3\xe4\x93\x02\x1f\"\x1d/problems/{problem_id}/import\x12\xae\x01\n\x0bRateProblem\x12\x1e.eolymp.atlas.RateProblemInput\x1a\x1f.eolymp.atlas.RateProblemOutput\"^\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\x00@\xf8\xe2\n\n\xa2\xe3\n\x04\xa8\xe3\n\x02\x82\xd3\xe4\x93\x02\x41\"\x1e/problems/{problem_id}/ratingsZ\x1f\"\x1d/problems/{problem_id}/rating\x12\xac\x01\n\x0cListVersions\x12\x1f.eolymp.atlas.ListVersionsInput\x1a .eolymp.atlas.ListVersionsOutput\"Y\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0@\xf8\xe2\n2\x82\xe3\n\x17\x8a\xe3\n\x13\x61tlas:problem:write\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02!\x12\x1f/problems/{problem_id}/versions\x12\xaa\x01\n\x0cListRuntimes\x12\x1f.eolymp.atlas.ListRuntimesInput\x1a .eolymp.atlas.ListRuntimesOutput\"W\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0@\xf8\xe2\n\x19\x82\xe3\n\x16\x8a\xe3\n\x12\x61tlas:problem:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02 \x12\x1e/problems/{problem_id}/runtime\x12\xae\x01\n\rExportProblem\x12 .eolymp.atlas.ExportProblemInput\x1a!.eolymp.atlas.ExportProblemOutput\"X\xea\xe2\n\x0b\xf5\xe2\n\n\xd7#>\xf8\xe2\n\x05\x82\xe3\n\x16\x8a\xe3\n\x12\x61tlas:problem:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02!\x12\x1f/problems/{problem_id}/snapshot\x1a\x1b\x82\xf0\xf0\xe4\x01\x15\x65olymp.universe.SpaceB-Z+github.com/eolymp/go-sdk/eolymp/atlas;atlasb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -58,6 +59,8 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_PROBLEMSERVICE'].methods_by_name['DescribeProblem']._serialized_options = b'\352\342\n\014\365\342\n\000\000HB\370\342\n\372\001\202\343\n\026\212\343\n\022atlas:problem:read\242\343\n\004\250\343\n\001\202\323\344\223\002\030\022\026/problems/{problem_id}'
   _globals['_PROBLEMSERVICE'].methods_by_name['ListProblems']._loaded_options = None
   _globals['_PROBLEMSERVICE'].methods_by_name['ListProblems']._serialized_options = b'\352\342\n\013\365\342\n\000\000\240A\370\342\nd\202\343\n\026\212\343\n\022atlas:problem:read\242\343\n\004\250\343\n\001\202\323\344\223\002\013\022\t/problems'
+  _globals['_PROBLEMSERVICE'].methods_by_name['DescribeFeaturedDay']._loaded_options = None
+  _globals['_PROBLEMSERVICE'].methods_by_name['DescribeFeaturedDay']._serialized_options = b'\352\342\n\014\365\342\n\000\000HB\370\342\n\372\001\202\343\n\026\212\343\n\022atlas:problem:read\242\343\n\004\250\343\n\001\202\323\344\223\002\026\022\024/featured-days/{day}'
   _globals['_PROBLEMSERVICE'].methods_by_name['AggregateProblems']._loaded_options = None
   _globals['_PROBLEMSERVICE'].methods_by_name['AggregateProblems']._serialized_options = b'\352\342\n\013\365\342\n\000\000\240A\370\342\nd\202\343\n\026\212\343\n\022atlas:problem:read\242\343\n\004\250\343\n\001\202\323\344\223\002\025\022\023/problems:aggregate'
   _globals['_PROBLEMSERVICE'].methods_by_name['SyncProblem']._loaded_options = None
@@ -72,76 +75,80 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_PROBLEMSERVICE'].methods_by_name['ListRuntimes']._serialized_options = b'\352\342\n\013\365\342\n\000\000\240@\370\342\n\031\202\343\n\026\212\343\n\022atlas:problem:read\242\343\n\004\250\343\n\001\202\323\344\223\002 \022\036/problems/{problem_id}/runtime'
   _globals['_PROBLEMSERVICE'].methods_by_name['ExportProblem']._loaded_options = None
   _globals['_PROBLEMSERVICE'].methods_by_name['ExportProblem']._serialized_options = b'\352\342\n\013\365\342\n\n\327#>\370\342\n\005\202\343\n\026\212\343\n\022atlas:problem:read\242\343\n\004\250\343\n\001\202\323\344\223\002!\022\037/problems/{problem_id}/snapshot'
-  _globals['_PROBLEMCHANGEDEVENT']._serialized_start=435
-  _globals['_PROBLEMCHANGEDEVENT']._serialized_end=573
-  _globals['_CREATEPROBLEMINPUT']._serialized_start=575
-  _globals['_CREATEPROBLEMINPUT']._serialized_end=679
-  _globals['_CREATEPROBLEMOUTPUT']._serialized_start=681
-  _globals['_CREATEPROBLEMOUTPUT']._serialized_end=722
-  _globals['_DELETEPROBLEMINPUT']._serialized_start=724
-  _globals['_DELETEPROBLEMINPUT']._serialized_end=764
-  _globals['_DELETEPROBLEMOUTPUT']._serialized_start=766
-  _globals['_DELETEPROBLEMOUTPUT']._serialized_end=787
-  _globals['_DESCRIBEPROBLEMINPUT']._serialized_start=789
-  _globals['_DESCRIBEPROBLEMINPUT']._serialized_end=899
-  _globals['_DESCRIBEPROBLEMOUTPUT']._serialized_start=901
-  _globals['_DESCRIBEPROBLEMOUTPUT']._serialized_end=964
-  _globals['_LISTPROBLEMSINPUT']._serialized_start=967
-  _globals['_LISTPROBLEMSINPUT']._serialized_end=2163
-  _globals['_LISTPROBLEMSINPUT_FILTER']._serialized_start=1275
-  _globals['_LISTPROBLEMSINPUT_FILTER']._serialized_end=2073
-  _globals['_LISTPROBLEMSINPUT_SORTABLE']._serialized_start=2075
-  _globals['_LISTPROBLEMSINPUT_SORTABLE']._serialized_end=2163
-  _globals['_LISTPROBLEMSOUTPUT']._serialized_start=2165
-  _globals['_LISTPROBLEMSOUTPUT']._serialized_end=2264
-  _globals['_AGGREGATEPROBLEMSINPUT']._serialized_start=2267
-  _globals['_AGGREGATEPROBLEMSINPUT']._serialized_end=2568
-  _globals['_AGGREGATEPROBLEMSINPUT_METRIC']._serialized_start=2477
-  _globals['_AGGREGATEPROBLEMSINPUT_METRIC']._serialized_end=2516
-  _globals['_AGGREGATEPROBLEMSINPUT_DIMENSION']._serialized_start=2518
-  _globals['_AGGREGATEPROBLEMSINPUT_DIMENSION']._serialized_end=2568
-  _globals['_AGGREGATEPROBLEMSOUTPUT']._serialized_start=2571
-  _globals['_AGGREGATEPROBLEMSOUTPUT']._serialized_end=2704
-  _globals['_AGGREGATEPROBLEMSOUTPUT_BUCKET']._serialized_start=2661
-  _globals['_AGGREGATEPROBLEMSOUTPUT_BUCKET']._serialized_end=2704
-  _globals['_UPDATEVISIBILITYINPUT']._serialized_start=2706
-  _globals['_UPDATEVISIBILITYINPUT']._serialized_end=2766
-  _globals['_UPDATEVISIBILITYOUTPUT']._serialized_start=2768
-  _globals['_UPDATEVISIBILITYOUTPUT']._serialized_end=2792
-  _globals['_UPDATEPRIVACYINPUT']._serialized_start=2794
-  _globals['_UPDATEPRIVACYINPUT']._serialized_end=2851
-  _globals['_UPDATEPRIVACYOUTPUT']._serialized_start=2853
-  _globals['_UPDATEPRIVACYOUTPUT']._serialized_end=2874
-  _globals['_UPDATEPROBLEMINPUT']._serialized_start=2876
-  _globals['_UPDATEPROBLEMINPUT']._serialized_end=2974
-  _globals['_UPDATEPROBLEMOUTPUT']._serialized_start=2976
-  _globals['_UPDATEPROBLEMOUTPUT']._serialized_end=2997
-  _globals['_SYNCPROBLEMINPUT']._serialized_start=2999
-  _globals['_SYNCPROBLEMINPUT']._serialized_end=3037
-  _globals['_SYNCPROBLEMOUTPUT']._serialized_start=3039
-  _globals['_SYNCPROBLEMOUTPUT']._serialized_end=3058
-  _globals['_IMPORTPROBLEMINPUT']._serialized_start=3060
-  _globals['_IMPORTPROBLEMINPUT']._serialized_end=3121
-  _globals['_IMPORTPROBLEMOUTPUT']._serialized_start=3123
-  _globals['_IMPORTPROBLEMOUTPUT']._serialized_end=3144
-  _globals['_LISTVERSIONSINPUT']._serialized_start=3147
-  _globals['_LISTVERSIONSINPUT']._serialized_end=3569
-  _globals['_LISTVERSIONSINPUT_FILTER']._serialized_start=3291
-  _globals['_LISTVERSIONSINPUT_FILTER']._serialized_end=3569
-  _globals['_LISTVERSIONSOUTPUT']._serialized_start=3571
-  _globals['_LISTVERSIONSOUTPUT']._serialized_end=3670
-  _globals['_RATEPROBLEMINPUT']._serialized_start=3672
-  _globals['_RATEPROBLEMINPUT']._serialized_end=3742
-  _globals['_RATEPROBLEMOUTPUT']._serialized_start=3744
-  _globals['_RATEPROBLEMOUTPUT']._serialized_end=3809
-  _globals['_LISTRUNTIMESINPUT']._serialized_start=3811
-  _globals['_LISTRUNTIMESINPUT']._serialized_end=3850
-  _globals['_LISTRUNTIMESOUTPUT']._serialized_start=3852
-  _globals['_LISTRUNTIMESOUTPUT']._serialized_end=3927
-  _globals['_EXPORTPROBLEMINPUT']._serialized_start=3929
-  _globals['_EXPORTPROBLEMINPUT']._serialized_end=3986
-  _globals['_EXPORTPROBLEMOUTPUT']._serialized_start=3988
-  _globals['_EXPORTPROBLEMOUTPUT']._serialized_end=4031
-  _globals['_PROBLEMSERVICE']._serialized_start=4034
-  _globals['_PROBLEMSERVICE']._serialized_end=6123
+  _globals['_PROBLEMCHANGEDEVENT']._serialized_start=468
+  _globals['_PROBLEMCHANGEDEVENT']._serialized_end=606
+  _globals['_CREATEPROBLEMINPUT']._serialized_start=608
+  _globals['_CREATEPROBLEMINPUT']._serialized_end=712
+  _globals['_CREATEPROBLEMOUTPUT']._serialized_start=714
+  _globals['_CREATEPROBLEMOUTPUT']._serialized_end=755
+  _globals['_DELETEPROBLEMINPUT']._serialized_start=757
+  _globals['_DELETEPROBLEMINPUT']._serialized_end=797
+  _globals['_DELETEPROBLEMOUTPUT']._serialized_start=799
+  _globals['_DELETEPROBLEMOUTPUT']._serialized_end=820
+  _globals['_DESCRIBEPROBLEMINPUT']._serialized_start=822
+  _globals['_DESCRIBEPROBLEMINPUT']._serialized_end=932
+  _globals['_DESCRIBEPROBLEMOUTPUT']._serialized_start=934
+  _globals['_DESCRIBEPROBLEMOUTPUT']._serialized_end=997
+  _globals['_DESCRIBEFEATUREDDAYINPUT']._serialized_start=999
+  _globals['_DESCRIBEFEATUREDDAYINPUT']._serialized_end=1038
+  _globals['_DESCRIBEFEATUREDDAYOUTPUT']._serialized_start=1040
+  _globals['_DESCRIBEFEATUREDDAYOUTPUT']._serialized_end=1107
+  _globals['_LISTPROBLEMSINPUT']._serialized_start=1110
+  _globals['_LISTPROBLEMSINPUT']._serialized_end=2306
+  _globals['_LISTPROBLEMSINPUT_FILTER']._serialized_start=1418
+  _globals['_LISTPROBLEMSINPUT_FILTER']._serialized_end=2216
+  _globals['_LISTPROBLEMSINPUT_SORTABLE']._serialized_start=2218
+  _globals['_LISTPROBLEMSINPUT_SORTABLE']._serialized_end=2306
+  _globals['_LISTPROBLEMSOUTPUT']._serialized_start=2308
+  _globals['_LISTPROBLEMSOUTPUT']._serialized_end=2407
+  _globals['_AGGREGATEPROBLEMSINPUT']._serialized_start=2410
+  _globals['_AGGREGATEPROBLEMSINPUT']._serialized_end=2711
+  _globals['_AGGREGATEPROBLEMSINPUT_METRIC']._serialized_start=2620
+  _globals['_AGGREGATEPROBLEMSINPUT_METRIC']._serialized_end=2659
+  _globals['_AGGREGATEPROBLEMSINPUT_DIMENSION']._serialized_start=2661
+  _globals['_AGGREGATEPROBLEMSINPUT_DIMENSION']._serialized_end=2711
+  _globals['_AGGREGATEPROBLEMSOUTPUT']._serialized_start=2714
+  _globals['_AGGREGATEPROBLEMSOUTPUT']._serialized_end=2847
+  _globals['_AGGREGATEPROBLEMSOUTPUT_BUCKET']._serialized_start=2804
+  _globals['_AGGREGATEPROBLEMSOUTPUT_BUCKET']._serialized_end=2847
+  _globals['_UPDATEVISIBILITYINPUT']._serialized_start=2849
+  _globals['_UPDATEVISIBILITYINPUT']._serialized_end=2909
+  _globals['_UPDATEVISIBILITYOUTPUT']._serialized_start=2911
+  _globals['_UPDATEVISIBILITYOUTPUT']._serialized_end=2935
+  _globals['_UPDATEPRIVACYINPUT']._serialized_start=2937
+  _globals['_UPDATEPRIVACYINPUT']._serialized_end=2994
+  _globals['_UPDATEPRIVACYOUTPUT']._serialized_start=2996
+  _globals['_UPDATEPRIVACYOUTPUT']._serialized_end=3017
+  _globals['_UPDATEPROBLEMINPUT']._serialized_start=3019
+  _globals['_UPDATEPROBLEMINPUT']._serialized_end=3117
+  _globals['_UPDATEPROBLEMOUTPUT']._serialized_start=3119
+  _globals['_UPDATEPROBLEMOUTPUT']._serialized_end=3140
+  _globals['_SYNCPROBLEMINPUT']._serialized_start=3142
+  _globals['_SYNCPROBLEMINPUT']._serialized_end=3180
+  _globals['_SYNCPROBLEMOUTPUT']._serialized_start=3182
+  _globals['_SYNCPROBLEMOUTPUT']._serialized_end=3201
+  _globals['_IMPORTPROBLEMINPUT']._serialized_start=3203
+  _globals['_IMPORTPROBLEMINPUT']._serialized_end=3264
+  _globals['_IMPORTPROBLEMOUTPUT']._serialized_start=3266
+  _globals['_IMPORTPROBLEMOUTPUT']._serialized_end=3287
+  _globals['_LISTVERSIONSINPUT']._serialized_start=3290
+  _globals['_LISTVERSIONSINPUT']._serialized_end=3712
+  _globals['_LISTVERSIONSINPUT_FILTER']._serialized_start=3434
+  _globals['_LISTVERSIONSINPUT_FILTER']._serialized_end=3712
+  _globals['_LISTVERSIONSOUTPUT']._serialized_start=3714
+  _globals['_LISTVERSIONSOUTPUT']._serialized_end=3813
+  _globals['_RATEPROBLEMINPUT']._serialized_start=3815
+  _globals['_RATEPROBLEMINPUT']._serialized_end=3885
+  _globals['_RATEPROBLEMOUTPUT']._serialized_start=3887
+  _globals['_RATEPROBLEMOUTPUT']._serialized_end=3952
+  _globals['_LISTRUNTIMESINPUT']._serialized_start=3954
+  _globals['_LISTRUNTIMESINPUT']._serialized_end=3993
+  _globals['_LISTRUNTIMESOUTPUT']._serialized_start=3995
+  _globals['_LISTRUNTIMESOUTPUT']._serialized_end=4070
+  _globals['_EXPORTPROBLEMINPUT']._serialized_start=4072
+  _globals['_EXPORTPROBLEMINPUT']._serialized_end=4129
+  _globals['_EXPORTPROBLEMOUTPUT']._serialized_start=4131
+  _globals['_EXPORTPROBLEMOUTPUT']._serialized_end=4174
+  _globals['_PROBLEMSERVICE']._serialized_start=4177
+  _globals['_PROBLEMSERVICE']._serialized_end=6451
 # @@protoc_insertion_point(module_scope)

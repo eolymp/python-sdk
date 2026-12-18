@@ -78,6 +78,20 @@ class ProblemServiceClient:
             **kwargs,
         )
 
+    def DescribeFeaturedDay(self, request, **kwargs):
+        path = "/featured-days/"+urllib.parse.quote(request.day)
+
+        # Cleanup URL parameters to avoid any ambiguity
+        request.day = ""
+
+        return self.transport.request(
+            method="GET",
+            url=self.url+path,
+            request_data=request,
+            response_symbol=_sym_db.GetSymbol("eolymp.atlas.DescribeFeaturedDayOutput"),
+            **kwargs,
+        )
+
     def AggregateProblems(self, request, **kwargs):
         path = "/problems:aggregate"
 
