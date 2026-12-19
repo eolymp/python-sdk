@@ -27,7 +27,7 @@ from eolymp.ecm import content_pb2 as eolymp_dot_ecm_dot_content__pb2
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x18\x65olymp/social/post.proto\x12\reolymp.social\x1a\x1c\x65olymp/annotations/mcp.proto\x1a\x18\x65olymp/ecm/content.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x97\r\n\x04Post\x12\x12\n\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01\x12\x43\n\x05title\x18\x02 \x01(\tB4\xa2\xf0\xf0\xe4\x01.short headline, shown as the title of the post\x12\x65\n\x07\x63ontent\x18\x03 \x01(\x0b\x32\x13.eolymp.ecm.ContentB?\xa2\xf0\xf0\xe4\x01\x39\x62ody of the post, keep it short: a few paragraphs at most\x12R\n\x0b\x63hannel_ids\x18\x04 \x03(\tB=\xa2\xf0\xf0\xe4\x01\x37ids of the channels to publish to, from `list_channels`\x12\x32\n\x06status\x18\x05 \x01(\x0e\x32\x1a.eolymp.social.Post.StatusB\x06\xa8\xf0\xf0\xe4\x01\x01\x12=\n\x0cpublications\x18\x06 \x03(\x0b\x32\x1f.eolymp.social.Post.PublicationB\x06\xa8\xf0\xf0\xe4\x01\x01\x12\xa7\x01\n\treference\x18\x07 \x01(\tB\x93\x01\xa2\xf0\xf0\xe4\x01\x8c\x01\x66ree-form key of what the post is about, e.g. the contest url; list posts by it before creating one to avoid announcing the same thing twice\x12\x36\n\ncreated_at\x18\x14 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x06\xa8\xf0\xf0\xe4\x01\x01\x12p\n\x0cscheduled_at\x18\x15 \x01(\x0b\x32\x1a.google.protobuf.TimestampB>\xa2\xf0\xf0\xe4\x01\x38when to post it once published, empty to post right away\x12\x38\n\x0cpublished_at\x18\x16 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x06\xa8\xf0\xf0\xe4\x01\x01\x1aJ\n\x05\x45xtra\"A\n\x05\x46ield\x12\x11\n\rUNKNOWN_EXTRA\x10\x00\x12\x11\n\rCONTENT_VALUE\x10\x01\x12\x12\n\x0e\x43ONTENT_RENDER\x10\x02\x1a\xfd\x01\n\x0bPublication\x12\x12\n\nchannel_id\x18\x01 \x01(\t\x12\x14\n\x0c\x63hannel_name\x18\x02 \x01(\t\x12\x36\n\x06status\x18\x03 \x01(\x0e\x32&.eolymp.social.Post.Publication.Status\x12\r\n\x05\x65rror\x18\x04 \x01(\t\x12\x0b\n\x03url\x18\x05 \x01(\t\x12-\n\tsynced_at\x18\x06 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\"A\n\x06Status\x12\x12\n\x0eUNKNOWN_STATUS\x10\x00\x12\x0b\n\x07PENDING\x10\x01\x12\n\n\x06SYNCED\x10\x02\x12\n\n\x06\x46\x41ILED\x10\x03\x1a\xa6\x02\n\x05Patch\x12\x12\n\x05title\x18\x02 \x01(\tH\x00\x88\x01\x01\x12$\n\x07\x63ontent\x18\x03 \x01(\x0b\x32\x13.eolymp.ecm.Content\x12\x13\n\x0b\x63hannel_ids\x18\x04 \x03(\t\x12\x1e\n\x11unset_channel_ids\x18\x08 \x01(\x08H\x01\x88\x01\x01\x12\x30\n\x0cscheduled_at\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x1f\n\x12unset_scheduled_at\x18\x06 \x01(\x08H\x02\x88\x01\x01\x12\x16\n\treference\x18\x07 \x01(\tH\x03\x88\x01\x01\x42\x08\n\x06_titleB\x14\n\x12_unset_channel_idsB\x15\n\x13_unset_scheduled_atB\x0c\n\n_reference\"\x84\x02\n\x06Status\x12\x12\n\x0eUNKNOWN_STATUS\x10\x00\x12\x41\n\x05\x44RAFT\x10\x01\x1a\x36\x9a\xf0\xf0\xe4\x01\x30not published, nothing is posted to the channels\x12N\n\tSCHEDULED\x10\x02\x1a?\x9a\xf0\xf0\xe4\x01\x39published, waiting for `scheduled_at` before it is posted\x12S\n\tPUBLISHED\x10\x03\x1a\x44\x9a\xf0\xf0\xe4\x01>posted to the channels, which are kept in sync with every editB/Z-github.com/eolymp/go-sdk/eolymp/social;socialb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x18\x65olymp/social/post.proto\x12\reolymp.social\x1a\x1c\x65olymp/annotations/mcp.proto\x1a\x18\x65olymp/ecm/content.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x93\r\n\x04Post\x12\x12\n\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01\x12\x43\n\x05title\x18\x02 \x01(\tB4\xa2\xf0\xf0\xe4\x01.short headline, shown as the title of the post\x12\x65\n\x07\x63ontent\x18\x03 \x01(\x0b\x32\x13.eolymp.ecm.ContentB?\xa2\xf0\xf0\xe4\x01\x39\x62ody of the post, keep it short: a few paragraphs at most\x12R\n\x0b\x63hannel_ids\x18\x04 \x03(\tB=\xa2\xf0\xf0\xe4\x01\x37ids of the channels to publish to, from `list_channels`\x12\x32\n\x06status\x18\x05 \x01(\x0e\x32\x1a.eolymp.social.Post.StatusB\x06\xa8\xf0\xf0\xe4\x01\x01\x12=\n\x0cpublications\x18\x06 \x03(\x0b\x32\x1f.eolymp.social.Post.PublicationB\x06\xa8\xf0\xf0\xe4\x01\x01\x12\xa7\x01\n\treference\x18\x07 \x01(\tB\x93\x01\xa2\xf0\xf0\xe4\x01\x8c\x01\x66ree-form key of what the post is about, e.g. the contest url; list posts by it before creating one to avoid announcing the same thing twice\x12\x36\n\ncreated_at\x18\x14 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x06\xa8\xf0\xf0\xe4\x01\x01\x12{\n\x0cscheduled_at\x18\x15 \x01(\x0b\x32\x1a.google.protobuf.TimestampBI\xa2\xf0\xf0\xe4\x01=when a scheduled post is posted, set by `publish_social_post`\xa8\xf0\xf0\xe4\x01\x01\x12\x38\n\x0cpublished_at\x18\x16 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x06\xa8\xf0\xf0\xe4\x01\x01\x1aJ\n\x05\x45xtra\"A\n\x05\x46ield\x12\x11\n\rUNKNOWN_EXTRA\x10\x00\x12\x11\n\rCONTENT_VALUE\x10\x01\x12\x12\n\x0e\x43ONTENT_RENDER\x10\x02\x1a\xd8\x02\n\x0bPublication\x12\x12\n\nchannel_id\x18\x01 \x01(\t\x12\x14\n\x0c\x63hannel_name\x18\x02 \x01(\t\x12\x36\n\x06status\x18\x03 \x01(\x0e\x32&.eolymp.social.Post.Publication.Status\x12\r\n\x05\x65rror\x18\x04 \x01(\t\x12\x0b\n\x03url\x18\x05 \x01(\t\x12-\n\tsynced_at\x18\x06 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x32\n\x04kind\x18\x07 \x01(\x0e\x32$.eolymp.social.Post.Publication.Kind\"%\n\x04Kind\x12\x10\n\x0cUNKNOWN_KIND\x10\x00\x12\x0b\n\x07\x44ISCORD\x10\x01\"A\n\x06Status\x12\x12\n\x0eUNKNOWN_STATUS\x10\x00\x12\x0b\n\x07PENDING\x10\x01\x12\n\n\x06SYNCED\x10\x02\x12\n\n\x06\x46\x41ILED\x10\x03\x1a\xbc\x01\n\x05Patch\x12\x12\n\x05title\x18\x02 \x01(\tH\x00\x88\x01\x01\x12$\n\x07\x63ontent\x18\x03 \x01(\x0b\x32\x13.eolymp.ecm.Content\x12\x13\n\x0b\x63hannel_ids\x18\x04 \x03(\t\x12\x1e\n\x11unset_channel_ids\x18\x08 \x01(\x08H\x01\x88\x01\x01\x12\x16\n\treference\x18\x07 \x01(\tH\x02\x88\x01\x01\x42\x08\n\x06_titleB\x14\n\x12_unset_channel_idsB\x0c\n\n_reference\"\x84\x02\n\x06Status\x12\x12\n\x0eUNKNOWN_STATUS\x10\x00\x12\x41\n\x05\x44RAFT\x10\x01\x1a\x36\x9a\xf0\xf0\xe4\x01\x30not published, nothing is posted to the channels\x12N\n\tSCHEDULED\x10\x02\x1a?\x9a\xf0\xf0\xe4\x01\x39published, waiting for `scheduled_at` before it is posted\x12S\n\tPUBLISHED\x10\x03\x1a\x44\x9a\xf0\xf0\xe4\x01>posted to the channels, which are kept in sync with every editB/Z-github.com/eolymp/go-sdk/eolymp/social;socialb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -58,21 +58,23 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_POST'].fields_by_name['created_at']._loaded_options = None
   _globals['_POST'].fields_by_name['created_at']._serialized_options = b'\250\360\360\344\001\001'
   _globals['_POST'].fields_by_name['scheduled_at']._loaded_options = None
-  _globals['_POST'].fields_by_name['scheduled_at']._serialized_options = b'\242\360\360\344\0018when to post it once published, empty to post right away'
+  _globals['_POST'].fields_by_name['scheduled_at']._serialized_options = b'\242\360\360\344\001=when a scheduled post is posted, set by `publish_social_post`\250\360\360\344\001\001'
   _globals['_POST'].fields_by_name['published_at']._loaded_options = None
   _globals['_POST'].fields_by_name['published_at']._serialized_options = b'\250\360\360\344\001\001'
   _globals['_POST']._serialized_start=133
-  _globals['_POST']._serialized_end=1820
-  _globals['_POST_EXTRA']._serialized_start=930
-  _globals['_POST_EXTRA']._serialized_end=1004
-  _globals['_POST_EXTRA_FIELD']._serialized_start=939
-  _globals['_POST_EXTRA_FIELD']._serialized_end=1004
-  _globals['_POST_PUBLICATION']._serialized_start=1007
-  _globals['_POST_PUBLICATION']._serialized_end=1260
-  _globals['_POST_PUBLICATION_STATUS']._serialized_start=1195
-  _globals['_POST_PUBLICATION_STATUS']._serialized_end=1260
-  _globals['_POST_PATCH']._serialized_start=1263
-  _globals['_POST_PATCH']._serialized_end=1557
-  _globals['_POST_STATUS']._serialized_start=1560
-  _globals['_POST_STATUS']._serialized_end=1820
+  _globals['_POST']._serialized_end=1816
+  _globals['_POST_EXTRA']._serialized_start=941
+  _globals['_POST_EXTRA']._serialized_end=1015
+  _globals['_POST_EXTRA_FIELD']._serialized_start=950
+  _globals['_POST_EXTRA_FIELD']._serialized_end=1015
+  _globals['_POST_PUBLICATION']._serialized_start=1018
+  _globals['_POST_PUBLICATION']._serialized_end=1362
+  _globals['_POST_PUBLICATION_KIND']._serialized_start=1258
+  _globals['_POST_PUBLICATION_KIND']._serialized_end=1295
+  _globals['_POST_PUBLICATION_STATUS']._serialized_start=1297
+  _globals['_POST_PUBLICATION_STATUS']._serialized_end=1362
+  _globals['_POST_PATCH']._serialized_start=1365
+  _globals['_POST_PATCH']._serialized_end=1553
+  _globals['_POST_STATUS']._serialized_start=1556
+  _globals['_POST_STATUS']._serialized_end=1816
 # @@protoc_insertion_point(module_scope)

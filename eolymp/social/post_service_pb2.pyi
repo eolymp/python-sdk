@@ -1,3 +1,5 @@
+import datetime
+
 from eolymp.annotations import audit_pb2 as _audit_pb2
 from eolymp.annotations import http_pb2 as _http_pb2
 from eolymp.annotations import mcp_pb2 as _mcp_pb2
@@ -7,6 +9,7 @@ from eolymp.annotations import scope_pb2 as _scope_pb2
 from eolymp.social import post_pb2 as _post_pb2
 from eolymp.wellknown import direction_pb2 as _direction_pb2
 from eolymp.wellknown import expression_pb2 as _expression_pb2
+from google.protobuf import timestamp_pb2 as _timestamp_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
@@ -110,10 +113,12 @@ class ListPostsOutput(_message.Message):
     def __init__(self, total: _Optional[int] = ..., items: _Optional[_Iterable[_Union[_post_pb2.Post, _Mapping]]] = ...) -> None: ...
 
 class PublishPostInput(_message.Message):
-    __slots__ = ("post_id",)
+    __slots__ = ("post_id", "scheduled_at")
     POST_ID_FIELD_NUMBER: _ClassVar[int]
+    SCHEDULED_AT_FIELD_NUMBER: _ClassVar[int]
     post_id: str
-    def __init__(self, post_id: _Optional[str] = ...) -> None: ...
+    scheduled_at: _timestamp_pb2.Timestamp
+    def __init__(self, post_id: _Optional[str] = ..., scheduled_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class PublishPostOutput(_message.Message):
     __slots__ = ()

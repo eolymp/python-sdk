@@ -36,7 +36,13 @@ class Post(_message.Message):
         CONTENT_RENDER: Post.Extra.Field
         def __init__(self) -> None: ...
     class Publication(_message.Message):
-        __slots__ = ("channel_id", "channel_name", "status", "error", "url", "synced_at")
+        __slots__ = ("channel_id", "channel_name", "status", "error", "url", "synced_at", "kind")
+        class Kind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+            __slots__ = ()
+            UNKNOWN_KIND: _ClassVar[Post.Publication.Kind]
+            DISCORD: _ClassVar[Post.Publication.Kind]
+        UNKNOWN_KIND: Post.Publication.Kind
+        DISCORD: Post.Publication.Kind
         class Status(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
             __slots__ = ()
             UNKNOWN_STATUS: _ClassVar[Post.Publication.Status]
@@ -53,30 +59,28 @@ class Post(_message.Message):
         ERROR_FIELD_NUMBER: _ClassVar[int]
         URL_FIELD_NUMBER: _ClassVar[int]
         SYNCED_AT_FIELD_NUMBER: _ClassVar[int]
+        KIND_FIELD_NUMBER: _ClassVar[int]
         channel_id: str
         channel_name: str
         status: Post.Publication.Status
         error: str
         url: str
         synced_at: _timestamp_pb2.Timestamp
-        def __init__(self, channel_id: _Optional[str] = ..., channel_name: _Optional[str] = ..., status: _Optional[_Union[Post.Publication.Status, str]] = ..., error: _Optional[str] = ..., url: _Optional[str] = ..., synced_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+        kind: Post.Publication.Kind
+        def __init__(self, channel_id: _Optional[str] = ..., channel_name: _Optional[str] = ..., status: _Optional[_Union[Post.Publication.Status, str]] = ..., error: _Optional[str] = ..., url: _Optional[str] = ..., synced_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., kind: _Optional[_Union[Post.Publication.Kind, str]] = ...) -> None: ...
     class Patch(_message.Message):
-        __slots__ = ("title", "content", "channel_ids", "unset_channel_ids", "scheduled_at", "unset_scheduled_at", "reference")
+        __slots__ = ("title", "content", "channel_ids", "unset_channel_ids", "reference")
         TITLE_FIELD_NUMBER: _ClassVar[int]
         CONTENT_FIELD_NUMBER: _ClassVar[int]
         CHANNEL_IDS_FIELD_NUMBER: _ClassVar[int]
         UNSET_CHANNEL_IDS_FIELD_NUMBER: _ClassVar[int]
-        SCHEDULED_AT_FIELD_NUMBER: _ClassVar[int]
-        UNSET_SCHEDULED_AT_FIELD_NUMBER: _ClassVar[int]
         REFERENCE_FIELD_NUMBER: _ClassVar[int]
         title: str
         content: _content_pb2.Content
         channel_ids: _containers.RepeatedScalarFieldContainer[str]
         unset_channel_ids: bool
-        scheduled_at: _timestamp_pb2.Timestamp
-        unset_scheduled_at: bool
         reference: str
-        def __init__(self, title: _Optional[str] = ..., content: _Optional[_Union[_content_pb2.Content, _Mapping]] = ..., channel_ids: _Optional[_Iterable[str]] = ..., unset_channel_ids: _Optional[bool] = ..., scheduled_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., unset_scheduled_at: _Optional[bool] = ..., reference: _Optional[str] = ...) -> None: ...
+        def __init__(self, title: _Optional[str] = ..., content: _Optional[_Union[_content_pb2.Content, _Mapping]] = ..., channel_ids: _Optional[_Iterable[str]] = ..., unset_channel_ids: _Optional[bool] = ..., reference: _Optional[str] = ...) -> None: ...
     ID_FIELD_NUMBER: _ClassVar[int]
     TITLE_FIELD_NUMBER: _ClassVar[int]
     CONTENT_FIELD_NUMBER: _ClassVar[int]
