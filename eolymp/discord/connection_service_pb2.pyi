@@ -4,7 +4,6 @@ from eolymp.annotations import namespace_pb2 as _namespace_pb2
 from eolymp.annotations import ratelimit_pb2 as _ratelimit_pb2
 from eolymp.annotations import scope_pb2 as _scope_pb2
 from eolymp.discord import connection_pb2 as _connection_pb2
-from eolymp.ecm import content_pb2 as _content_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
@@ -64,23 +63,3 @@ class ListChannelsOutput(_message.Message):
     total: int
     items: _containers.RepeatedCompositeFieldContainer[_connection_pb2.Channel]
     def __init__(self, total: _Optional[int] = ..., items: _Optional[_Iterable[_Union[_connection_pb2.Channel, _Mapping]]] = ...) -> None: ...
-
-class PostMessageInput(_message.Message):
-    __slots__ = ("channel_id", "title", "content", "validate_only")
-    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
-    TITLE_FIELD_NUMBER: _ClassVar[int]
-    CONTENT_FIELD_NUMBER: _ClassVar[int]
-    VALIDATE_ONLY_FIELD_NUMBER: _ClassVar[int]
-    channel_id: str
-    title: str
-    content: _content_pb2.Content
-    validate_only: bool
-    def __init__(self, channel_id: _Optional[str] = ..., title: _Optional[str] = ..., content: _Optional[_Union[_content_pb2.Content, _Mapping]] = ..., validate_only: _Optional[bool] = ...) -> None: ...
-
-class PostMessageOutput(_message.Message):
-    __slots__ = ("message_id", "url")
-    MESSAGE_ID_FIELD_NUMBER: _ClassVar[int]
-    URL_FIELD_NUMBER: _ClassVar[int]
-    message_id: str
-    url: str
-    def __init__(self, message_id: _Optional[str] = ..., url: _Optional[str] = ...) -> None: ...

@@ -28,10 +28,9 @@ from eolymp.annotations import namespace_pb2 as eolymp_dot_annotations_dot_names
 from eolymp.annotations import ratelimit_pb2 as eolymp_dot_annotations_dot_ratelimit__pb2
 from eolymp.annotations import scope_pb2 as eolymp_dot_annotations_dot_scope__pb2
 from eolymp.discord import connection_pb2 as eolymp_dot_discord_dot_connection__pb2
-from eolymp.ecm import content_pb2 as eolymp_dot_ecm_dot_content__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\'eolymp/discord/connection_service.proto\x12\x0e\x65olymp.discord\x1a\x1e\x65olymp/annotations/audit.proto\x1a\x1d\x65olymp/annotations/http.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1e\x65olymp/annotations/scope.proto\x1a\x1f\x65olymp/discord/connection.proto\x1a\x18\x65olymp/ecm/content.proto\"\x19\n\x17\x44\x65scribeConnectionInput\"J\n\x18\x44\x65scribeConnectionOutput\x12.\n\nconnection\x18\x01 \x01(\x0b\x32\x1a.eolymp.discord.Connection\"\x1a\n\x18\x41uthorizeConnectionInput\"(\n\x19\x41uthorizeConnectionOutput\x12\x0b\n\x03url\x18\x01 \x01(\t\"4\n\x15\x43reateConnectionInput\x12\x0c\n\x04\x63ode\x18\x01 \x01(\t\x12\r\n\x05state\x18\x02 \x01(\t\"\x18\n\x16\x43reateConnectionOutput\"\x17\n\x15\x44\x65leteConnectionInput\"\x18\n\x16\x44\x65leteConnectionOutput\"\x13\n\x11ListChannelsInput\"K\n\x12ListChannelsOutput\x12\r\n\x05total\x18\x01 \x01(\x05\x12&\n\x05items\x18\x02 \x03(\x0b\x32\x17.eolymp.discord.Channel\"r\n\x10PostMessageInput\x12\x12\n\nchannel_id\x18\x01 \x01(\t\x12\r\n\x05title\x18\x02 \x01(\t\x12$\n\x07\x63ontent\x18\x03 \x01(\x0b\x32\x13.eolymp.ecm.Content\x12\x15\n\rvalidate_only\x18\x04 \x01(\x08\"4\n\x11PostMessageOutput\x12\x12\n\nmessage_id\x18\x01 \x01(\t\x12\x0b\n\x03url\x18\x02 \x01(\t2\xbe\x08\n\x11\x43onnectionService\x12\xba\x01\n\x12\x44\x65scribeConnection\x12\'.eolymp.discord.DescribeConnectionInput\x1a(.eolymp.discord.DescribeConnectionOutput\"Q\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0\x41\xf8\xe2\nd\x82\xe3\n\x1b\x8a\xe3\n\x17\x64iscord:connection:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x15\x12\x13/discord/connection\x12\xc8\x01\n\x13\x41uthorizeConnection\x12(.eolymp.discord.AuthorizeConnectionInput\x1a).eolymp.discord.AuthorizeConnectionOutput\"\\\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0@\xf8\xe2\n\x14\x82\xe3\n\x1c\x8a\xe3\n\x18\x64iscord:connection:write\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x1f\"\x1d/discord/connection/authorize\x12\xb5\x01\n\x10\x43reateConnection\x12%.eolymp.discord.CreateConnectionInput\x1a&.eolymp.discord.CreateConnectionOutput\"R\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\x80?\xf8\xe2\n\x05\x82\xe3\n\x1c\x8a\xe3\n\x18\x64iscord:connection:write\xa2\xe3\n\x04\xa8\xe3\n\x02\x82\xd3\xe4\x93\x02\x15\"\x13/discord/connection\x12\xb5\x01\n\x10\x44\x65leteConnection\x12%.eolymp.discord.DeleteConnectionInput\x1a&.eolymp.discord.DeleteConnectionOutput\"R\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\x80?\xf8\xe2\n\x05\x82\xe3\n\x1c\x8a\xe3\n\x18\x64iscord:connection:write\xa2\xe3\n\x04\xa8\xe3\n\x03\x82\xd3\xe4\x93\x02\x15*\x13/discord/connection\x12\xa6\x01\n\x0cListChannels\x12!.eolymp.discord.ListChannelsInput\x1a\".eolymp.discord.ListChannelsOutput\"O\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0@\xf8\xe2\n\x14\x82\xe3\n\x1b\x8a\xe3\n\x17\x64iscord:connection:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x13\x12\x11/discord/channels\x12k\n\x0bPostMessage\x12 .eolymp.discord.PostMessageInput\x1a!.eolymp.discord.PostMessageOutput\"\x17\xea\xe2\n\x0b\xf5\xe2\n\x00\x00 A\xf8\xe2\n2\xa2\xe3\n\x04\xa8\xe3\n\x02\x1a\x1b\x82\xf0\xf0\xe4\x01\x15\x65olymp.universe.SpaceB1Z/github.com/eolymp/go-sdk/eolymp/discord;discordb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\'eolymp/discord/connection_service.proto\x12\x0e\x65olymp.discord\x1a\x1e\x65olymp/annotations/audit.proto\x1a\x1d\x65olymp/annotations/http.proto\x1a\"eolymp/annotations/namespace.proto\x1a\"eolymp/annotations/ratelimit.proto\x1a\x1e\x65olymp/annotations/scope.proto\x1a\x1f\x65olymp/discord/connection.proto\"\x19\n\x17\x44\x65scribeConnectionInput\"J\n\x18\x44\x65scribeConnectionOutput\x12.\n\nconnection\x18\x01 \x01(\x0b\x32\x1a.eolymp.discord.Connection\"\x1a\n\x18\x41uthorizeConnectionInput\"(\n\x19\x41uthorizeConnectionOutput\x12\x0b\n\x03url\x18\x01 \x01(\t\"4\n\x15\x43reateConnectionInput\x12\x0c\n\x04\x63ode\x18\x01 \x01(\t\x12\r\n\x05state\x18\x02 \x01(\t\"\x18\n\x16\x43reateConnectionOutput\"\x17\n\x15\x44\x65leteConnectionInput\"\x18\n\x16\x44\x65leteConnectionOutput\"\x13\n\x11ListChannelsInput\"K\n\x12ListChannelsOutput\x12\r\n\x05total\x18\x01 \x01(\x05\x12&\n\x05items\x18\x02 \x03(\x0b\x32\x17.eolymp.discord.Channel2\xd1\x07\n\x11\x43onnectionService\x12\xba\x01\n\x12\x44\x65scribeConnection\x12\'.eolymp.discord.DescribeConnectionInput\x1a(.eolymp.discord.DescribeConnectionOutput\"Q\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0\x41\xf8\xe2\nd\x82\xe3\n\x1b\x8a\xe3\n\x17\x64iscord:connection:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x15\x12\x13/discord/connection\x12\xc8\x01\n\x13\x41uthorizeConnection\x12(.eolymp.discord.AuthorizeConnectionInput\x1a).eolymp.discord.AuthorizeConnectionOutput\"\\\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0@\xf8\xe2\n\x14\x82\xe3\n\x1c\x8a\xe3\n\x18\x64iscord:connection:write\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x1f\"\x1d/discord/connection/authorize\x12\xb5\x01\n\x10\x43reateConnection\x12%.eolymp.discord.CreateConnectionInput\x1a&.eolymp.discord.CreateConnectionOutput\"R\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\x80?\xf8\xe2\n\x05\x82\xe3\n\x1c\x8a\xe3\n\x18\x64iscord:connection:write\xa2\xe3\n\x04\xa8\xe3\n\x02\x82\xd3\xe4\x93\x02\x15\"\x13/discord/connection\x12\xb5\x01\n\x10\x44\x65leteConnection\x12%.eolymp.discord.DeleteConnectionInput\x1a&.eolymp.discord.DeleteConnectionOutput\"R\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\x80?\xf8\xe2\n\x05\x82\xe3\n\x1c\x8a\xe3\n\x18\x64iscord:connection:write\xa2\xe3\n\x04\xa8\xe3\n\x03\x82\xd3\xe4\x93\x02\x15*\x13/discord/connection\x12\xa6\x01\n\x0cListChannels\x12!.eolymp.discord.ListChannelsInput\x1a\".eolymp.discord.ListChannelsOutput\"O\xea\xe2\n\x0b\xf5\xe2\n\x00\x00\xa0@\xf8\xe2\n\x14\x82\xe3\n\x1b\x8a\xe3\n\x17\x64iscord:connection:read\xa2\xe3\n\x04\xa8\xe3\n\x01\x82\xd3\xe4\x93\x02\x13\x12\x11/discord/channels\x1a\x1b\x82\xf0\xf0\xe4\x01\x15\x65olymp.universe.SpaceB1Z/github.com/eolymp/go-sdk/eolymp/discord;discordb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -51,32 +50,26 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_CONNECTIONSERVICE'].methods_by_name['DeleteConnection']._serialized_options = b'\352\342\n\013\365\342\n\000\000\200?\370\342\n\005\202\343\n\034\212\343\n\030discord:connection:write\242\343\n\004\250\343\n\003\202\323\344\223\002\025*\023/discord/connection'
   _globals['_CONNECTIONSERVICE'].methods_by_name['ListChannels']._loaded_options = None
   _globals['_CONNECTIONSERVICE'].methods_by_name['ListChannels']._serialized_options = b'\352\342\n\013\365\342\n\000\000\240@\370\342\n\024\202\343\n\033\212\343\n\027discord:connection:read\242\343\n\004\250\343\n\001\202\323\344\223\002\023\022\021/discord/channels'
-  _globals['_CONNECTIONSERVICE'].methods_by_name['PostMessage']._loaded_options = None
-  _globals['_CONNECTIONSERVICE'].methods_by_name['PostMessage']._serialized_options = b'\352\342\n\013\365\342\n\000\000 A\370\342\n2\242\343\n\004\250\343\n\002'
-  _globals['_DESCRIBECONNECTIONINPUT']._serialized_start=285
-  _globals['_DESCRIBECONNECTIONINPUT']._serialized_end=310
-  _globals['_DESCRIBECONNECTIONOUTPUT']._serialized_start=312
-  _globals['_DESCRIBECONNECTIONOUTPUT']._serialized_end=386
-  _globals['_AUTHORIZECONNECTIONINPUT']._serialized_start=388
-  _globals['_AUTHORIZECONNECTIONINPUT']._serialized_end=414
-  _globals['_AUTHORIZECONNECTIONOUTPUT']._serialized_start=416
-  _globals['_AUTHORIZECONNECTIONOUTPUT']._serialized_end=456
-  _globals['_CREATECONNECTIONINPUT']._serialized_start=458
-  _globals['_CREATECONNECTIONINPUT']._serialized_end=510
-  _globals['_CREATECONNECTIONOUTPUT']._serialized_start=512
-  _globals['_CREATECONNECTIONOUTPUT']._serialized_end=536
-  _globals['_DELETECONNECTIONINPUT']._serialized_start=538
-  _globals['_DELETECONNECTIONINPUT']._serialized_end=561
-  _globals['_DELETECONNECTIONOUTPUT']._serialized_start=563
-  _globals['_DELETECONNECTIONOUTPUT']._serialized_end=587
-  _globals['_LISTCHANNELSINPUT']._serialized_start=589
-  _globals['_LISTCHANNELSINPUT']._serialized_end=608
-  _globals['_LISTCHANNELSOUTPUT']._serialized_start=610
-  _globals['_LISTCHANNELSOUTPUT']._serialized_end=685
-  _globals['_POSTMESSAGEINPUT']._serialized_start=687
-  _globals['_POSTMESSAGEINPUT']._serialized_end=801
-  _globals['_POSTMESSAGEOUTPUT']._serialized_start=803
-  _globals['_POSTMESSAGEOUTPUT']._serialized_end=855
-  _globals['_CONNECTIONSERVICE']._serialized_start=858
-  _globals['_CONNECTIONSERVICE']._serialized_end=1944
+  _globals['_DESCRIBECONNECTIONINPUT']._serialized_start=259
+  _globals['_DESCRIBECONNECTIONINPUT']._serialized_end=284
+  _globals['_DESCRIBECONNECTIONOUTPUT']._serialized_start=286
+  _globals['_DESCRIBECONNECTIONOUTPUT']._serialized_end=360
+  _globals['_AUTHORIZECONNECTIONINPUT']._serialized_start=362
+  _globals['_AUTHORIZECONNECTIONINPUT']._serialized_end=388
+  _globals['_AUTHORIZECONNECTIONOUTPUT']._serialized_start=390
+  _globals['_AUTHORIZECONNECTIONOUTPUT']._serialized_end=430
+  _globals['_CREATECONNECTIONINPUT']._serialized_start=432
+  _globals['_CREATECONNECTIONINPUT']._serialized_end=484
+  _globals['_CREATECONNECTIONOUTPUT']._serialized_start=486
+  _globals['_CREATECONNECTIONOUTPUT']._serialized_end=510
+  _globals['_DELETECONNECTIONINPUT']._serialized_start=512
+  _globals['_DELETECONNECTIONINPUT']._serialized_end=535
+  _globals['_DELETECONNECTIONOUTPUT']._serialized_start=537
+  _globals['_DELETECONNECTIONOUTPUT']._serialized_end=561
+  _globals['_LISTCHANNELSINPUT']._serialized_start=563
+  _globals['_LISTCHANNELSINPUT']._serialized_end=582
+  _globals['_LISTCHANNELSOUTPUT']._serialized_start=584
+  _globals['_LISTCHANNELSOUTPUT']._serialized_end=659
+  _globals['_CONNECTIONSERVICE']._serialized_start=662
+  _globals['_CONNECTIONSERVICE']._serialized_end=1639
 # @@protoc_insertion_point(module_scope)
