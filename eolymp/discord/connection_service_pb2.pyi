@@ -23,13 +23,25 @@ class DescribeConnectionOutput(_message.Message):
     connection: _connection_pb2.Connection
     def __init__(self, connection: _Optional[_Union[_connection_pb2.Connection, _Mapping]] = ...) -> None: ...
 
-class UpdateConnectionInput(_message.Message):
-    __slots__ = ("connection",)
-    CONNECTION_FIELD_NUMBER: _ClassVar[int]
-    connection: _connection_pb2.Connection.Patch
-    def __init__(self, connection: _Optional[_Union[_connection_pb2.Connection.Patch, _Mapping]] = ...) -> None: ...
+class AuthorizeConnectionInput(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
 
-class UpdateConnectionOutput(_message.Message):
+class AuthorizeConnectionOutput(_message.Message):
+    __slots__ = ("url",)
+    URL_FIELD_NUMBER: _ClassVar[int]
+    url: str
+    def __init__(self, url: _Optional[str] = ...) -> None: ...
+
+class CreateConnectionInput(_message.Message):
+    __slots__ = ("code", "state")
+    CODE_FIELD_NUMBER: _ClassVar[int]
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    code: str
+    state: str
+    def __init__(self, code: _Optional[str] = ..., state: _Optional[str] = ...) -> None: ...
+
+class CreateConnectionOutput(_message.Message):
     __slots__ = ()
     def __init__(self) -> None: ...
 

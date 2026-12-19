@@ -25,14 +25,25 @@ class ConnectionServiceClient:
             **kwargs,
         )
 
-    def UpdateConnection(self, request, **kwargs):
+    def AuthorizeConnection(self, request, **kwargs):
+        path = "/discord/connection/authorize"
+
+        return self.transport.request(
+            method="POST",
+            url=self.url+path,
+            request_data=request,
+            response_symbol=_sym_db.GetSymbol("eolymp.discord.AuthorizeConnectionOutput"),
+            **kwargs,
+        )
+
+    def CreateConnection(self, request, **kwargs):
         path = "/discord/connection"
 
         return self.transport.request(
-            method="PUT",
+            method="POST",
             url=self.url+path,
             request_data=request,
-            response_symbol=_sym_db.GetSymbol("eolymp.discord.UpdateConnectionOutput"),
+            response_symbol=_sym_db.GetSymbol("eolymp.discord.CreateConnectionOutput"),
             **kwargs,
         )
 
