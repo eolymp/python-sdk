@@ -13,7 +13,7 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class Problem(_message.Message):
-    __slots__ = ("id", "url", "resource_link", "space_link", "console_link", "type", "number", "visible", "origin", "language", "title", "content", "download_link", "author", "source", "languages", "topics", "score", "constraints", "acceptance_rate", "submissions_count", "submissions_accepted", "rating", "difficulty", "difficulty_rating", "difficulty_rating_estimated", "featured_on", "examples")
+    __slots__ = ("id", "url", "resource_link", "space_link", "console_link", "type", "number", "visible", "origin", "language", "title", "content", "download_link", "author", "source", "languages", "topics", "score", "constraints", "acceptance_rate", "submissions_count", "submissions_accepted", "rating", "bookmark", "difficulty", "difficulty_rating", "difficulty_rating_estimated", "featured_on", "examples")
     class Type(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
         __slots__ = ()
         UNKNOWN_TYPE: _ClassVar[Problem.Type]
@@ -44,10 +44,12 @@ class Problem(_message.Message):
             CONTENT_VALUE: _ClassVar[Problem.Extra.Field]
             CONTENT_RENDER: _ClassVar[Problem.Extra.Field]
             RATING_VALUE: _ClassVar[Problem.Extra.Field]
+            BOOKMARK: _ClassVar[Problem.Extra.Field]
         UNKNOWN_EXTRA: Problem.Extra.Field
         CONTENT_VALUE: Problem.Extra.Field
         CONTENT_RENDER: Problem.Extra.Field
         RATING_VALUE: Problem.Extra.Field
+        BOOKMARK: Problem.Extra.Field
         def __init__(self) -> None: ...
     class Patch(_message.Message):
         __slots__ = ("number", "visible", "origin", "topics", "difficulty", "unset_topics", "type", "difficulty_rating", "difficulty_rating_estimated", "featured_on")
@@ -137,6 +139,7 @@ class Problem(_message.Message):
     SUBMISSIONS_COUNT_FIELD_NUMBER: _ClassVar[int]
     SUBMISSIONS_ACCEPTED_FIELD_NUMBER: _ClassVar[int]
     RATING_FIELD_NUMBER: _ClassVar[int]
+    BOOKMARK_FIELD_NUMBER: _ClassVar[int]
     DIFFICULTY_FIELD_NUMBER: _ClassVar[int]
     DIFFICULTY_RATING_FIELD_NUMBER: _ClassVar[int]
     DIFFICULTY_RATING_ESTIMATED_FIELD_NUMBER: _ClassVar[int]
@@ -165,9 +168,10 @@ class Problem(_message.Message):
     submissions_count: int
     submissions_accepted: int
     rating: Problem.Rating
+    bookmark: bool
     difficulty: int
     difficulty_rating: int
     difficulty_rating_estimated: bool
     featured_on: _timestamp_pb2.Timestamp
     examples: _containers.RepeatedCompositeFieldContainer[Problem.Example]
-    def __init__(self, id: _Optional[str] = ..., url: _Optional[str] = ..., resource_link: _Optional[str] = ..., space_link: _Optional[str] = ..., console_link: _Optional[str] = ..., type: _Optional[_Union[Problem.Type, str]] = ..., number: _Optional[int] = ..., visible: _Optional[bool] = ..., origin: _Optional[str] = ..., language: _Optional[str] = ..., title: _Optional[str] = ..., content: _Optional[_Union[_content_pb2.Content, _Mapping]] = ..., download_link: _Optional[str] = ..., author: _Optional[str] = ..., source: _Optional[str] = ..., languages: _Optional[_Iterable[str]] = ..., topics: _Optional[_Iterable[str]] = ..., score: _Optional[float] = ..., constraints: _Optional[_Union[Problem.Constraints, _Mapping]] = ..., acceptance_rate: _Optional[float] = ..., submissions_count: _Optional[int] = ..., submissions_accepted: _Optional[int] = ..., rating: _Optional[_Union[Problem.Rating, _Mapping]] = ..., difficulty: _Optional[int] = ..., difficulty_rating: _Optional[int] = ..., difficulty_rating_estimated: _Optional[bool] = ..., featured_on: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., examples: _Optional[_Iterable[_Union[Problem.Example, _Mapping]]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., url: _Optional[str] = ..., resource_link: _Optional[str] = ..., space_link: _Optional[str] = ..., console_link: _Optional[str] = ..., type: _Optional[_Union[Problem.Type, str]] = ..., number: _Optional[int] = ..., visible: _Optional[bool] = ..., origin: _Optional[str] = ..., language: _Optional[str] = ..., title: _Optional[str] = ..., content: _Optional[_Union[_content_pb2.Content, _Mapping]] = ..., download_link: _Optional[str] = ..., author: _Optional[str] = ..., source: _Optional[str] = ..., languages: _Optional[_Iterable[str]] = ..., topics: _Optional[_Iterable[str]] = ..., score: _Optional[float] = ..., constraints: _Optional[_Union[Problem.Constraints, _Mapping]] = ..., acceptance_rate: _Optional[float] = ..., submissions_count: _Optional[int] = ..., submissions_accepted: _Optional[int] = ..., rating: _Optional[_Union[Problem.Rating, _Mapping]] = ..., bookmark: _Optional[bool] = ..., difficulty: _Optional[int] = ..., difficulty_rating: _Optional[int] = ..., difficulty_rating_estimated: _Optional[bool] = ..., featured_on: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., examples: _Optional[_Iterable[_Union[Problem.Example, _Mapping]]] = ...) -> None: ...
