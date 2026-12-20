@@ -41,8 +41,10 @@ class Post(_message.Message):
             __slots__ = ()
             UNKNOWN_KIND: _ClassVar[Post.Publication.Kind]
             DISCORD: _ClassVar[Post.Publication.Kind]
+            TELEGRAM: _ClassVar[Post.Publication.Kind]
         UNKNOWN_KIND: Post.Publication.Kind
         DISCORD: Post.Publication.Kind
+        TELEGRAM: Post.Publication.Kind
         class Status(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
             __slots__ = ()
             UNKNOWN_STATUS: _ClassVar[Post.Publication.Status]

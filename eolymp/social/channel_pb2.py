@@ -26,7 +26,7 @@ from eolymp.annotations import mcp_pb2 as eolymp_dot_annotations_dot_mcp__pb2
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1b\x65olymp/social/channel.proto\x12\reolymp.social\x1a\x1c\x65olymp/annotations/mcp.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf9\x02\n\x07\x43hannel\x12\x12\n\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01\x12R\n\x04name\x18\x02 \x01(\tBD\xa2\xf0\xf0\xe4\x01>name the space admin gave to the channel, e.g. `Announcements`\x12\x31\n\x07\x64iscord\x18\n \x01(\x0b\x32\x1e.eolymp.social.Channel.DiscordH\x00\x12\x36\n\ncreated_at\x18\x14 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x06\xa8\xf0\xf0\xe4\x01\x01\x1a;\n\x07\x44iscord\x12\x12\n\nchannel_id\x18\x01 \x01(\t\x12\x1c\n\x0c\x63hannel_name\x18\x02 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01\x1aT\n\x05Patch\x12\x11\n\x04name\x18\x02 \x01(\tH\x00\x88\x01\x01\x12/\n\x07\x64iscord\x18\n \x01(\x0b\x32\x1e.eolymp.social.Channel.DiscordB\x07\n\x05_nameB\x08\n\x06targetB/Z-github.com/eolymp/go-sdk/eolymp/social;socialb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1b\x65olymp/social/channel.proto\x12\reolymp.social\x1a\x1c\x65olymp/annotations/mcp.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x88\x05\n\x07\x43hannel\x12\x12\n\x02id\x18\x01 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01\x12R\n\x04name\x18\x02 \x01(\tBD\xa2\xf0\xf0\xe4\x01>name the space admin gave to the channel, e.g. `Announcements`\x12\x31\n\x07\x64iscord\x18\n \x01(\x0b\x32\x1e.eolymp.social.Channel.DiscordH\x00\x12\x33\n\x08telegram\x18\x0b \x01(\x0b\x32\x1f.eolymp.social.Channel.TelegramH\x00\x12\x36\n\ncreated_at\x18\x14 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x06\xa8\xf0\xf0\xe4\x01\x01\x1a;\n\x07\x44iscord\x12\x12\n\nchannel_id\x18\x01 \x01(\t\x12\x1c\n\x0c\x63hannel_name\x18\x02 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01\x1a\xa3\x01\n\x08Telegram\x12{\n\x07\x63hat_id\x18\x01 \x01(\tBj\xa2\xf0\xf0\xe4\x01\x64public `@username` of the Telegram channel or its numeric id; the space\'s bot must be an admin there\x12\x1a\n\nchat_title\x18\x02 \x01(\tB\x06\xa8\xf0\xf0\xe4\x01\x01\x1a\x87\x01\n\x05Patch\x12\x11\n\x04name\x18\x02 \x01(\tH\x00\x88\x01\x01\x12/\n\x07\x64iscord\x18\n \x01(\x0b\x32\x1e.eolymp.social.Channel.Discord\x12\x31\n\x08telegram\x18\x0b \x01(\x0b\x32\x1f.eolymp.social.Channel.TelegramB\x07\n\x05_nameB\x08\n\x06targetB/Z-github.com/eolymp/go-sdk/eolymp/social;socialb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -36,6 +36,10 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._serialized_options = b'Z-github.com/eolymp/go-sdk/eolymp/social;social'
   _globals['_CHANNEL_DISCORD'].fields_by_name['channel_name']._loaded_options = None
   _globals['_CHANNEL_DISCORD'].fields_by_name['channel_name']._serialized_options = b'\250\360\360\344\001\001'
+  _globals['_CHANNEL_TELEGRAM'].fields_by_name['chat_id']._loaded_options = None
+  _globals['_CHANNEL_TELEGRAM'].fields_by_name['chat_id']._serialized_options = b'\242\360\360\344\001dpublic `@username` of the Telegram channel or its numeric id; the space\'s bot must be an admin there'
+  _globals['_CHANNEL_TELEGRAM'].fields_by_name['chat_title']._loaded_options = None
+  _globals['_CHANNEL_TELEGRAM'].fields_by_name['chat_title']._serialized_options = b'\250\360\360\344\001\001'
   _globals['_CHANNEL'].fields_by_name['id']._loaded_options = None
   _globals['_CHANNEL'].fields_by_name['id']._serialized_options = b'\250\360\360\344\001\001'
   _globals['_CHANNEL'].fields_by_name['name']._loaded_options = None
@@ -43,9 +47,11 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_CHANNEL'].fields_by_name['created_at']._loaded_options = None
   _globals['_CHANNEL'].fields_by_name['created_at']._serialized_options = b'\250\360\360\344\001\001'
   _globals['_CHANNEL']._serialized_start=110
-  _globals['_CHANNEL']._serialized_end=487
-  _globals['_CHANNEL_DISCORD']._serialized_start=332
-  _globals['_CHANNEL_DISCORD']._serialized_end=391
-  _globals['_CHANNEL_PATCH']._serialized_start=393
-  _globals['_CHANNEL_PATCH']._serialized_end=477
+  _globals['_CHANNEL']._serialized_end=758
+  _globals['_CHANNEL_DISCORD']._serialized_start=385
+  _globals['_CHANNEL_DISCORD']._serialized_end=444
+  _globals['_CHANNEL_TELEGRAM']._serialized_start=447
+  _globals['_CHANNEL_TELEGRAM']._serialized_end=610
+  _globals['_CHANNEL_PATCH']._serialized_start=613
+  _globals['_CHANNEL_PATCH']._serialized_end=748
 # @@protoc_insertion_point(module_scope)
