@@ -12,7 +12,7 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class Wrapup(_message.Message):
-    __slots__ = ("member_id", "year", "submissions", "solved", "daily_solved", "hourly_submissions", "first_problem", "hard_won", "unsolved", "facts", "rounds", "topics", "languages", "awards")
+    __slots__ = ("member_id", "year", "timezone", "submissions", "solved", "daily_solved", "hourly_submissions", "first_problem", "hard_won", "unsolved", "facts", "rounds", "topics", "languages", "awards")
     class Medal(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
         __slots__ = ()
         UNKNOWN_MEDAL: _ClassVar[Wrapup.Medal]
@@ -147,6 +147,7 @@ class Wrapup(_message.Message):
         def __init__(self, achievement_id: _Optional[str] = ..., quantity: _Optional[int] = ..., holders: _Optional[int] = ...) -> None: ...
     MEMBER_ID_FIELD_NUMBER: _ClassVar[int]
     YEAR_FIELD_NUMBER: _ClassVar[int]
+    TIMEZONE_FIELD_NUMBER: _ClassVar[int]
     SUBMISSIONS_FIELD_NUMBER: _ClassVar[int]
     SOLVED_FIELD_NUMBER: _ClassVar[int]
     DAILY_SOLVED_FIELD_NUMBER: _ClassVar[int]
@@ -161,6 +162,7 @@ class Wrapup(_message.Message):
     AWARDS_FIELD_NUMBER: _ClassVar[int]
     member_id: str
     year: int
+    timezone: str
     submissions: int
     solved: int
     daily_solved: _containers.RepeatedScalarFieldContainer[int]
@@ -173,4 +175,4 @@ class Wrapup(_message.Message):
     topics: _containers.RepeatedCompositeFieldContainer[Wrapup.Topic]
     languages: _containers.RepeatedCompositeFieldContainer[Wrapup.Language]
     awards: _containers.RepeatedCompositeFieldContainer[Wrapup.Award]
-    def __init__(self, member_id: _Optional[str] = ..., year: _Optional[int] = ..., submissions: _Optional[int] = ..., solved: _Optional[int] = ..., daily_solved: _Optional[_Iterable[int]] = ..., hourly_submissions: _Optional[_Iterable[int]] = ..., first_problem: _Optional[_Union[Wrapup.FirstProblem, _Mapping]] = ..., hard_won: _Optional[_Union[Wrapup.HardWon, _Mapping]] = ..., unsolved: _Optional[_Union[Wrapup.Unsolved, _Mapping]] = ..., facts: _Optional[_Iterable[_Union[Wrapup.Fact, _Mapping]]] = ..., rounds: _Optional[_Iterable[_Union[Wrapup.Round, _Mapping]]] = ..., topics: _Optional[_Iterable[_Union[Wrapup.Topic, _Mapping]]] = ..., languages: _Optional[_Iterable[_Union[Wrapup.Language, _Mapping]]] = ..., awards: _Optional[_Iterable[_Union[Wrapup.Award, _Mapping]]] = ...) -> None: ...
+    def __init__(self, member_id: _Optional[str] = ..., year: _Optional[int] = ..., timezone: _Optional[str] = ..., submissions: _Optional[int] = ..., solved: _Optional[int] = ..., daily_solved: _Optional[_Iterable[int]] = ..., hourly_submissions: _Optional[_Iterable[int]] = ..., first_problem: _Optional[_Union[Wrapup.FirstProblem, _Mapping]] = ..., hard_won: _Optional[_Union[Wrapup.HardWon, _Mapping]] = ..., unsolved: _Optional[_Union[Wrapup.Unsolved, _Mapping]] = ..., facts: _Optional[_Iterable[_Union[Wrapup.Fact, _Mapping]]] = ..., rounds: _Optional[_Iterable[_Union[Wrapup.Round, _Mapping]]] = ..., topics: _Optional[_Iterable[_Union[Wrapup.Topic, _Mapping]]] = ..., languages: _Optional[_Iterable[_Union[Wrapup.Language, _Mapping]]] = ..., awards: _Optional[_Iterable[_Union[Wrapup.Award, _Mapping]]] = ...) -> None: ...
