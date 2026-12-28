@@ -26,7 +26,7 @@ from eolymp.atlas import submission_pb2 as eolymp_dot_atlas_dot_submission__pb2
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1d\x65olymp/community/wrapup.proto\x12\x10\x65olymp.community\x1a\x1d\x65olymp/atlas/submission.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xbe\x10\n\x06Wrapup\x12\x11\n\tmember_id\x18\x01 \x01(\t\x12\x0c\n\x04year\x18\x02 \x01(\x05\x12\x10\n\x08timezone\x18\x03 \x01(\t\x12\x13\n\x0bsubmissions\x18\n \x01(\x05\x12\x0e\n\x06solved\x18\x0b \x01(\x05\x12\x14\n\x0c\x64\x61ily_solved\x18\x0c \x03(\x05\x12\x1a\n\x12hourly_submissions\x18\r \x03(\x05\x12<\n\rfirst_problem\x18\x14 \x01(\x0b\x32%.eolymp.community.Wrapup.FirstProblem\x12\x32\n\x08hard_won\x18\x15 \x01(\x0b\x32 .eolymp.community.Wrapup.HardWon\x12\x33\n\x08unsolved\x18\x16 \x01(\x0b\x32!.eolymp.community.Wrapup.Unsolved\x12,\n\x05\x66\x61\x63ts\x18\x1e \x03(\x0b\x32\x1d.eolymp.community.Wrapup.Fact\x12.\n\x06rounds\x18\x1f \x03(\x0b\x32\x1e.eolymp.community.Wrapup.Round\x12.\n\x06topics\x18  \x03(\x0b\x32\x1e.eolymp.community.Wrapup.Topic\x12\x34\n\tlanguages\x18! \x03(\x0b\x32!.eolymp.community.Wrapup.Language\x12.\n\x06\x61wards\x18\" \x03(\x0b\x32\x1e.eolymp.community.Wrapup.Award\x1a\x62\n\x0c\x46irstProblem\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x0f\n\x07runtime\x18\x02 \x01(\t\x12-\n\tsolved_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x1a\xb2\x01\n\x07HardWon\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x32\n\x08verdicts\x18\x02 \x03(\x0e\x32 .eolymp.atlas.Submission.Verdict\x12\x30\n\x0c\x61ttempted_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12-\n\tsolved_at\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x1a\x62\n\x08Unsolved\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x10\n\x08\x61ttempts\x18\x02 \x01(\x05\x12\x30\n\x0c\x61ttempted_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x1a\xff\x05\n\x04\x46\x61\x63t\x12\x36\n\x06medals\x18\x01 \x01(\x0b\x32$.eolymp.community.Wrapup.Fact.MedalsH\x00\x12=\n\ntop_solver\x18\x02 \x01(\x0b\x32\'.eolymp.community.Wrapup.Fact.TopSolverH\x00\x12\x41\n\x0chard_problem\x18\x03 \x01(\x0b\x32).eolymp.community.Wrapup.Fact.HardProblemH\x00\x12\x41\n\x0crare_problem\x18\x04 \x01(\x0b\x32).eolymp.community.Wrapup.Fact.RareProblemH\x00\x12:\n\x08\x63omeback\x18\x05 \x01(\x0b\x32&.eolymp.community.Wrapup.Fact.ComebackH\x00\x12\x36\n\x06streak\x18\x06 \x01(\x0b\x32$.eolymp.community.Wrapup.Fact.StreakH\x00\x1ap\n\x06Medals\x12.\n\x06medals\x18\x01 \x03(\x0e\x32\x1e.eolymp.community.Wrapup.Medal\x12\x12\n\ncontest_id\x18\x02 \x01(\t\x12\x0c\n\x04rank\x18\x03 \x01(\x05\x12\x14\n\x0cparticipants\x18\x04 \x01(\x05\x1a\x1c\n\tTopSolver\x12\x0f\n\x07percent\x18\x01 \x01(\x05\x1a!\n\x0bHardProblem\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x1a\x32\n\x0bRareProblem\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x0f\n\x07solvers\x18\x02 \x01(\x05\x1a\x7f\n\x08\x43omeback\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x30\n\x0c\x61ttempted_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12-\n\tsolved_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x1a\x16\n\x06Streak\x12\x0c\n\x04\x64\x61ys\x18\x01 \x01(\x05\x42\x06\n\x04\x66\x61\x63t\x1a\x9d\x01\n\x05Round\x12\x12\n\ncontest_id\x18\x01 \x01(\t\x12,\n\x08rated_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x0e\n\x06rating\x18\x03 \x01(\x05\x12\x13\n\x0brating_diff\x18\x04 \x01(\x05\x12-\n\x05medal\x18\x05 \x01(\x0e\x32\x1e.eolymp.community.Wrapup.Medal\x1a)\n\x05Topic\x12\x10\n\x08topic_id\x18\x01 \x01(\t\x12\x0e\n\x06solved\x18\x02 \x01(\x05\x1a\x31\n\x08Language\x12\x10\n\x08language\x18\x01 \x01(\t\x12\x13\n\x0bsubmissions\x18\x02 \x01(\x05\x1a\x42\n\x05\x41ward\x12\x16\n\x0e\x61\x63hievement_id\x18\x01 \x01(\t\x12\x10\n\x08quantity\x18\x02 \x01(\x05\x12\x0f\n\x07holders\x18\x03 \x01(\x05\"N\n\x05Medal\x12\x11\n\rUNKNOWN_MEDAL\x10\x00\x12\x0e\n\nGOLD_MEDAL\x10\x01\x12\x10\n\x0cSILVER_MEDAL\x10\x02\x12\x10\n\x0c\x42RONZE_MEDAL\x10\x03\x42\x35Z3github.com/eolymp/go-sdk/eolymp/community;communityb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x1d\x65olymp/community/wrapup.proto\x12\x10\x65olymp.community\x1a\x1d\x65olymp/atlas/submission.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xfa\x11\n\x06Wrapup\x12\x11\n\tmember_id\x18\x01 \x01(\t\x12\x0c\n\x04year\x18\x02 \x01(\x05\x12\x10\n\x08timezone\x18\x03 \x01(\t\x12\x13\n\x0bsubmissions\x18\n \x01(\x05\x12\x0e\n\x06solved\x18\x0b \x01(\x05\x12\x14\n\x0c\x64\x61ily_solved\x18\x0c \x03(\x05\x12\x1a\n\x12hourly_submissions\x18\r \x03(\x05\x12\x33\n\x08standing\x18\x0e \x01(\x0b\x32!.eolymp.community.Wrapup.Standing\x12<\n\rfirst_problem\x18\x14 \x01(\x0b\x32%.eolymp.community.Wrapup.FirstProblem\x12\x32\n\x08hard_won\x18\x15 \x01(\x0b\x32 .eolymp.community.Wrapup.HardWon\x12\x33\n\x08unsolved\x18\x16 \x01(\x0b\x32!.eolymp.community.Wrapup.Unsolved\x12,\n\x05\x66\x61\x63ts\x18\x1e \x03(\x0b\x32\x1d.eolymp.community.Wrapup.Fact\x12.\n\x06rounds\x18\x1f \x03(\x0b\x32\x1e.eolymp.community.Wrapup.Round\x12.\n\x06topics\x18  \x03(\x0b\x32\x1e.eolymp.community.Wrapup.Topic\x12\x34\n\tlanguages\x18! \x03(\x0b\x32!.eolymp.community.Wrapup.Language\x12.\n\x06\x61wards\x18\" \x03(\x0b\x32\x1e.eolymp.community.Wrapup.Award\x1a\x62\n\x0c\x46irstProblem\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x0f\n\x07runtime\x18\x02 \x01(\t\x12-\n\tsolved_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x1a\xb2\x01\n\x07HardWon\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x32\n\x08verdicts\x18\x02 \x03(\x0e\x32 .eolymp.atlas.Submission.Verdict\x12\x30\n\x0c\x61ttempted_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12-\n\tsolved_at\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x1a\x62\n\x08Unsolved\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x10\n\x08\x61ttempts\x18\x02 \x01(\x05\x12\x30\n\x0c\x61ttempted_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x1a\xe1\x01\n\x08Standing\x12\x38\n\x06metric\x18\x01 \x01(\x0e\x32(.eolymp.community.Wrapup.Standing.Metric\x12\x13\n\x0btop_percent\x18\x02 \x01(\x05\x12\r\n\x05value\x18\x03 \x01(\x05\x12\x10\n\x08topic_id\x18\x04 \x01(\t\"e\n\x06Metric\x12\x12\n\x0eUNKNOWN_METRIC\x10\x00\x12\n\n\x06SOLVED\x10\x01\x12\x0f\n\x0b\x41\x43TIVE_DAYS\x10\x02\x12\x11\n\rHARD_PROBLEMS\x10\x03\x12\t\n\x05TOPIC\x10\x04\x12\x0c\n\x08\x43ONTESTS\x10\x05\x1a\xa2\x05\n\x04\x46\x61\x63t\x12\x36\n\x06medals\x18\x01 \x01(\x0b\x32$.eolymp.community.Wrapup.Fact.MedalsH\x00\x12\x41\n\x0chard_problem\x18\x03 \x01(\x0b\x32).eolymp.community.Wrapup.Fact.HardProblemH\x00\x12\x41\n\x0crare_problem\x18\x04 \x01(\x0b\x32).eolymp.community.Wrapup.Fact.RareProblemH\x00\x12:\n\x08\x63omeback\x18\x05 \x01(\x0b\x32&.eolymp.community.Wrapup.Fact.ComebackH\x00\x12\x36\n\x06streak\x18\x06 \x01(\x0b\x32$.eolymp.community.Wrapup.Fact.StreakH\x00\x1ap\n\x06Medals\x12.\n\x06medals\x18\x01 \x03(\x0e\x32\x1e.eolymp.community.Wrapup.Medal\x12\x12\n\ncontest_id\x18\x02 \x01(\t\x12\x0c\n\x04rank\x18\x03 \x01(\x05\x12\x14\n\x0cparticipants\x18\x04 \x01(\x05\x1a!\n\x0bHardProblem\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x1a\x32\n\x0bRareProblem\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x0f\n\x07solvers\x18\x02 \x01(\x05\x1a\x7f\n\x08\x43omeback\x12\x12\n\nproblem_id\x18\x01 \x01(\t\x12\x30\n\x0c\x61ttempted_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12-\n\tsolved_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x1a\x16\n\x06Streak\x12\x0c\n\x04\x64\x61ys\x18\x01 \x01(\x05\x42\x06\n\x04\x66\x61\x63t\x1a\x9d\x01\n\x05Round\x12\x12\n\ncontest_id\x18\x01 \x01(\t\x12,\n\x08rated_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x0e\n\x06rating\x18\x03 \x01(\x05\x12\x13\n\x0brating_diff\x18\x04 \x01(\x05\x12-\n\x05medal\x18\x05 \x01(\x0e\x32\x1e.eolymp.community.Wrapup.Medal\x1a)\n\x05Topic\x12\x10\n\x08topic_id\x18\x01 \x01(\t\x12\x0e\n\x06solved\x18\x02 \x01(\x05\x1a\x31\n\x08Language\x12\x10\n\x08language\x18\x01 \x01(\t\x12\x13\n\x0bsubmissions\x18\x02 \x01(\x05\x1a\x42\n\x05\x41ward\x12\x16\n\x0e\x61\x63hievement_id\x18\x01 \x01(\t\x12\x10\n\x08quantity\x18\x02 \x01(\x05\x12\x0f\n\x07holders\x18\x03 \x01(\x05\"N\n\x05Medal\x12\x11\n\rUNKNOWN_MEDAL\x10\x00\x12\x0e\n\nGOLD_MEDAL\x10\x01\x12\x10\n\x0cSILVER_MEDAL\x10\x02\x12\x10\n\x0c\x42RONZE_MEDAL\x10\x03\x42\x35Z3github.com/eolymp/go-sdk/eolymp/community;communityb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -35,35 +35,37 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'Z3github.com/eolymp/go-sdk/eolymp/community;community'
   _globals['_WRAPUP']._serialized_start=116
-  _globals['_WRAPUP']._serialized_end=2226
-  _globals['_WRAPUP_FIRSTPROBLEM']._serialized_start=675
-  _globals['_WRAPUP_FIRSTPROBLEM']._serialized_end=773
-  _globals['_WRAPUP_HARDWON']._serialized_start=776
-  _globals['_WRAPUP_HARDWON']._serialized_end=954
-  _globals['_WRAPUP_UNSOLVED']._serialized_start=956
-  _globals['_WRAPUP_UNSOLVED']._serialized_end=1054
-  _globals['_WRAPUP_FACT']._serialized_start=1057
-  _globals['_WRAPUP_FACT']._serialized_end=1824
-  _globals['_WRAPUP_FACT_MEDALS']._serialized_start=1434
-  _globals['_WRAPUP_FACT_MEDALS']._serialized_end=1546
-  _globals['_WRAPUP_FACT_TOPSOLVER']._serialized_start=1548
-  _globals['_WRAPUP_FACT_TOPSOLVER']._serialized_end=1576
-  _globals['_WRAPUP_FACT_HARDPROBLEM']._serialized_start=1578
-  _globals['_WRAPUP_FACT_HARDPROBLEM']._serialized_end=1611
-  _globals['_WRAPUP_FACT_RAREPROBLEM']._serialized_start=1613
-  _globals['_WRAPUP_FACT_RAREPROBLEM']._serialized_end=1663
-  _globals['_WRAPUP_FACT_COMEBACK']._serialized_start=1665
-  _globals['_WRAPUP_FACT_COMEBACK']._serialized_end=1792
-  _globals['_WRAPUP_FACT_STREAK']._serialized_start=1794
-  _globals['_WRAPUP_FACT_STREAK']._serialized_end=1816
-  _globals['_WRAPUP_ROUND']._serialized_start=1827
-  _globals['_WRAPUP_ROUND']._serialized_end=1984
-  _globals['_WRAPUP_TOPIC']._serialized_start=1986
-  _globals['_WRAPUP_TOPIC']._serialized_end=2027
-  _globals['_WRAPUP_LANGUAGE']._serialized_start=2029
-  _globals['_WRAPUP_LANGUAGE']._serialized_end=2078
-  _globals['_WRAPUP_AWARD']._serialized_start=2080
-  _globals['_WRAPUP_AWARD']._serialized_end=2146
-  _globals['_WRAPUP_MEDAL']._serialized_start=2148
-  _globals['_WRAPUP_MEDAL']._serialized_end=2226
+  _globals['_WRAPUP']._serialized_end=2414
+  _globals['_WRAPUP_FIRSTPROBLEM']._serialized_start=728
+  _globals['_WRAPUP_FIRSTPROBLEM']._serialized_end=826
+  _globals['_WRAPUP_HARDWON']._serialized_start=829
+  _globals['_WRAPUP_HARDWON']._serialized_end=1007
+  _globals['_WRAPUP_UNSOLVED']._serialized_start=1009
+  _globals['_WRAPUP_UNSOLVED']._serialized_end=1107
+  _globals['_WRAPUP_STANDING']._serialized_start=1110
+  _globals['_WRAPUP_STANDING']._serialized_end=1335
+  _globals['_WRAPUP_STANDING_METRIC']._serialized_start=1234
+  _globals['_WRAPUP_STANDING_METRIC']._serialized_end=1335
+  _globals['_WRAPUP_FACT']._serialized_start=1338
+  _globals['_WRAPUP_FACT']._serialized_end=2012
+  _globals['_WRAPUP_FACT_MEDALS']._serialized_start=1652
+  _globals['_WRAPUP_FACT_MEDALS']._serialized_end=1764
+  _globals['_WRAPUP_FACT_HARDPROBLEM']._serialized_start=1766
+  _globals['_WRAPUP_FACT_HARDPROBLEM']._serialized_end=1799
+  _globals['_WRAPUP_FACT_RAREPROBLEM']._serialized_start=1801
+  _globals['_WRAPUP_FACT_RAREPROBLEM']._serialized_end=1851
+  _globals['_WRAPUP_FACT_COMEBACK']._serialized_start=1853
+  _globals['_WRAPUP_FACT_COMEBACK']._serialized_end=1980
+  _globals['_WRAPUP_FACT_STREAK']._serialized_start=1982
+  _globals['_WRAPUP_FACT_STREAK']._serialized_end=2004
+  _globals['_WRAPUP_ROUND']._serialized_start=2015
+  _globals['_WRAPUP_ROUND']._serialized_end=2172
+  _globals['_WRAPUP_TOPIC']._serialized_start=2174
+  _globals['_WRAPUP_TOPIC']._serialized_end=2215
+  _globals['_WRAPUP_LANGUAGE']._serialized_start=2217
+  _globals['_WRAPUP_LANGUAGE']._serialized_end=2266
+  _globals['_WRAPUP_AWARD']._serialized_start=2268
+  _globals['_WRAPUP_AWARD']._serialized_end=2334
+  _globals['_WRAPUP_MEDAL']._serialized_start=2336
+  _globals['_WRAPUP_MEDAL']._serialized_end=2414
 # @@protoc_insertion_point(module_scope)
