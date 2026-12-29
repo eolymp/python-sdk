@@ -49,6 +49,18 @@ class DescribeScoreOutput(_message.Message):
     score: _scoring_score_pb2.Score
     def __init__(self, score: _Optional[_Union[_scoring_score_pb2.Score, _Mapping]] = ...) -> None: ...
 
+class DescribeStreakInput(_message.Message):
+    __slots__ = ("member_id",)
+    MEMBER_ID_FIELD_NUMBER: _ClassVar[int]
+    member_id: str
+    def __init__(self, member_id: _Optional[str] = ...) -> None: ...
+
+class DescribeStreakOutput(_message.Message):
+    __slots__ = ("streak",)
+    STREAK_FIELD_NUMBER: _ClassVar[int]
+    streak: _scoring_streak_pb2.Streak
+    def __init__(self, streak: _Optional[_Union[_scoring_streak_pb2.Streak, _Mapping]] = ...) -> None: ...
+
 class DescribeProblemGradingInput(_message.Message):
     __slots__ = ("problem_id",)
     PROBLEM_ID_FIELD_NUMBER: _ClassVar[int]
